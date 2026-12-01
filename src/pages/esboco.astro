@@ -1,0 +1,166 @@
+---
+// ESBOÇO (branch esboco-animacao): protótipo para avaliar o hero interativo e a cena na rolagem.
+// Usa a foto atual e os prints reais como substitutos das imagens finais (GPT / Flow).
+import '../styles/global.css';
+import foto from '../assets/adrian-doria.png';
+import revela from '../assets/projetos/revela.png';
+import agenda from '../assets/projetos/agenda.png';
+import agendaSite from '../assets/projetos/agenda-site.png';
+const prints = [revela, agenda, agendaSite];
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Esboço — hero e cena</title>
+  <style>
+    :root { --blue:#3b82f6; --orange:#ff8a3d; --bg:#e9edf2; --ink:#0f172a; }
+    * { box-sizing:border-box; margin:0; }
+    body { background:var(--bg); color:var(--ink); font-family:"Instrument Sans Variable",system-ui,sans-serif; }
+
+    /* Loader */
+    #loader { position:fixed; inset:0; z-index:50; background:#0b1220; display:grid; place-items:center; transition:clip-path .9s cubic-bezier(.7,0,.2,1); clip-path:inset(0 0 0 0); }
+    #loader.out { clip-path:inset(0 0 100% 0); }
+    #loader span { width:56px; height:56px; border-radius:50%; background:radial-gradient(circle at 40% 35%,#ffd1a8,var(--orange) 45%,#ff5a00 70%,transparent 72%); box-shadow:0 0 40px var(--orange); animation:pulse 1s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform:scale(.8); opacity:.7 } }
+
+    /* HERO */
+    .hero { position:relative; height:100vh; overflow:hidden;
+      background:
+        repeating-linear-gradient(90deg,transparent 0 79px,rgb(59 130 246/.08) 79px 80px),
+        repeating-linear-gradient(0deg,transparent 0 79px,rgb(59 130 246/.08) 79px 80px), var(--bg); }
+    .nome { position:absolute; left:clamp(16px,5vw,80px); bottom:clamp(24px,8vh,90px); z-index:5; font-family:"Bricolage Grotesque Variable",sans-serif; font-size:clamp(48px,11vw,170px); line-height:.85; letter-spacing:-.04em; font-weight:800; pointer-events:none; }
+    .nome small { display:block; font-size:clamp(14px,1.4vw,20px); letter-spacing:0; font-weight:500; margin-top:18px; color:#334155; }
+    .nome small b { color:var(--orange); }
+    .retrato { position:absolute; left:50%; top:52%; width:min(78vw,560px); aspect-ratio:725/795; transform:translate(-50%,-50%) perspective(900px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg)); transition:transform .25s ease-out; }
+    .retrato img, .retrato .twin { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:28px; }
+    .twin { mask-image: radial-gradient(circle var(--r,0px) at var(--mx,50%) var(--my,50%),#000 60%,transparent 100%), repeating-linear-gradient(0deg,#000 0 14px,transparent 14px 22px); mask-composite:intersect; -webkit-mask-composite:source-in; transition:--r .3s; }
+    .twin img { filter:grayscale(1) contrast(1.6) brightness(.55) sepia(1) hue-rotate(180deg) saturate(4); }
+    .twin canvas { position:absolute; inset:0; width:100%; height:100%; border-radius:28px; }
+    .dica { position:absolute; right:24px; top:24px; font-size:13px; color:#475569; }
+
+    /* CENA */
+    .intro { padding:20vh 8vw 10vh; background:#0b1220; color:#e2e8f0; }
+    .intro h2 { font-family:"Bricolage Grotesque Variable",sans-serif; font-size:clamp(32px,5vw,64px); max-width:14ch; }
+    .cena { height:500vh; background:#0b1220; position:relative; }
+    .stage { position:sticky; top:0; height:100vh; overflow:hidden; perspective:1000px; background:radial-gradient(ellipse at 50% 40%,#13213d,#070b14 70%); }
+    .world { position:absolute; left:50%; top:50%; width:0; height:0; transform-style:preserve-3d; }
+    .desk { position:absolute; width:1400px; height:700px; left:-700px; top:-350px; transform:translateY(160px) rotateX(90deg); background:radial-gradient(ellipse at 50% 50%,rgb(255 138 61/.25),#0d1424 60%); transform-style:preserve-3d; }
+    .mon { position:absolute; width:380px; height:220px; top:-300px; border:6px solid #111827; border-radius:8px; background:linear-gradient(135deg,#0e1a33,#132a55); box-shadow:0 0 60px rgb(59 130 246/.35); overflow:hidden; }
+    .mon::after { content:""; position:absolute; inset:16px; background:
+      radial-gradient(circle at 20% 40%,var(--blue) 6px,transparent 7px), radial-gradient(circle at 50% 60%,var(--blue) 6px,transparent 7px), radial-gradient(circle at 80% 35%,var(--orange) 6px,transparent 7px),
+      linear-gradient(20deg,transparent 48%,rgb(59 130 246/.6) 49% 51%,transparent 52%); }
+    .mon.l { left:-470px; transform:translateZ(-260px) rotateY(18deg); } .mon.r { left:90px; transform:translateZ(-260px) rotateY(-18deg); }
+    .tela { position:absolute; width:480px; height:300px; left:-240px; top:-150px; transform:translateZ(0); border:10px solid #1f2937; border-radius:12px; background:#fff; overflow:hidden; box-shadow:0 0 80px rgb(255 138 61/.25); }
+    .tela img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top; opacity:0; transition:opacity .6s; }
+    .tela img.on { opacity:1; }
+    .base { position:absolute; width:500px; height:300px; left:-250px; top:150px; transform-origin:top; transform:rotateX(85deg); background:linear-gradient(#374151,#111827); border-radius:0 0 14px 14px; }
+    #orb { position:absolute; width:420px; height:420px; left:-210px; top:-480px; transform:translateZ(-120px); }
+    .legenda { position:absolute; left:8vw; bottom:10vh; max-width:420px; color:#e2e8f0; z-index:3; transition:opacity .4s; }
+    .legenda h3 { font-family:"Bricolage Grotesque Variable",sans-serif; font-size:clamp(24px,3vw,40px); }
+    .legenda p { color:#94a3b8; margin-top:8px; }
+    .barra { position:absolute; left:0; bottom:0; height:3px; background:var(--orange); }
+    .fim { height:60vh; display:grid; place-items:center; background:#0b1220; color:#94a3b8; }
+    @media (prefers-reduced-motion:reduce) { .retrato { transition:none } }
+  </style>
+</head>
+<body>
+  <div id="loader"><span></span></div>
+
+  <section class="hero" id="hero">
+    <p class="dica">Esboço · mova o mouse sobre a foto</p>
+    <div class="retrato" id="retrato">
+      <img src={foto.src} alt="Adrian Doria" />
+      <div class="twin"><img src={foto.src} alt="" /><canvas id="rede"></canvas></div>
+    </div>
+    <h1 class="nome">Adrian<br/>Doria<small>Automação, agentes de IA <b>&</b> financeiro</small></h1>
+  </section>
+
+  <section class="intro"><h2>Sistemas web que eu desenho e construo com IA</h2></section>
+
+  <section class="cena" id="cena">
+    <div class="stage">
+      <div class="world" id="world">
+        <div class="desk"></div>
+        <div class="mon l"></div><div class="mon r"></div>
+        <canvas id="orb" width="420" height="420"></canvas>
+        <div class="base"></div>
+        <div class="tela" id="tela">{prints.map((p, i) => <img src={p.src} alt="" class={i === 0 ? 'on' : ''} />)}</div>
+      </div>
+      <div class="legenda" id="legenda"><h3>A estação do Darwin</h3><p>Role para descer até a mesa e entrar na tela.</p></div>
+      <div class="barra" id="barra"></div>
+    </div>
+  </section>
+  <section class="fim">fim do esboço · aqui segue o site</section>
+
+  <script>
+    const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    addEventListener('load', () => setTimeout(() => document.getElementById('loader')!.classList.add('out'), reduz ? 0 : 700));
+
+    // HERO: giro + máscara em faixas que segue o mouse
+    const ret = document.getElementById('retrato')!;
+    let raio = 0, alvo = 0;
+    addEventListener('pointermove', (e) => {
+      const r = ret.getBoundingClientRect();
+      const nx = (e.clientX / innerWidth - .5), ny = (e.clientY / innerHeight - .5);
+      if (!reduz) { ret.style.setProperty('--ry', nx * 16 + 'deg'); ret.style.setProperty('--rx', -ny * 10 + 'deg'); }
+      ret.style.setProperty('--mx', e.clientX - r.left + 'px'); ret.style.setProperty('--my', e.clientY - r.top + 'px');
+      const dentro = e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom;
+      alvo = dentro ? 170 : 0;
+    });
+    // "gêmeo digital" provisório: rede de nós azul com partículas laranja
+    const cv = document.getElementById('rede') as HTMLCanvasElement, cx = cv.getContext('2d')!;
+    const nos = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random(), vx: (Math.random() - .5) * .0015, vy: (Math.random() - .5) * .0015 }));
+    function rede() {
+      raio += (alvo - raio) * .12; ret.style.setProperty('--r', raio + 'px');
+      cv.width = cv.clientWidth; cv.height = cv.clientHeight; const W = cv.width, H = cv.height;
+      for (const n of nos) { n.x = (n.x + n.vx + 1) % 1; n.y = (n.y + n.vy + 1) % 1; }
+      for (let i = 0; i < nos.length; i++) for (let j = i + 1; j < nos.length; j++) {
+        const a = nos[i], b = nos[j], d = Math.hypot((a.x - b.x) * W, (a.y - b.y) * H);
+        if (d < 110) { cx.strokeStyle = `rgba(96,165,250,${1 - d / 110})`; cx.beginPath(); cx.moveTo(a.x * W, a.y * H); cx.lineTo(b.x * W, b.y * H); cx.stroke(); }
+      }
+      nos.forEach((n, i) => { cx.fillStyle = i % 9 ? '#93c5fd' : '#ff8a3d'; cx.beginPath(); cx.arc(n.x * W, n.y * H, i % 9 ? 2 : 3.5, 0, 7); cx.fill(); });
+      requestAnimationFrame(rede);
+    }
+    rede();
+
+    // ESFERA do Darwin (simula reação ao som)
+    const ob = document.getElementById('orb') as HTMLCanvasElement, oc = ob.getContext('2d')!;
+    function orb(t: number) {
+      oc.clearRect(0, 0, 420, 420); const s = 1 + Math.sin(t / 300) * .05 + Math.sin(t / 97) * .03;
+      const g = oc.createRadialGradient(210, 210, 0, 210, 210, 150 * s);
+      g.addColorStop(0, '#fff1e0'); g.addColorStop(.3, '#ff8a3d'); g.addColorStop(.7, 'rgba(255,90,0,.35)'); g.addColorStop(1, 'rgba(255,90,0,0)');
+      oc.fillStyle = g; oc.beginPath(); oc.arc(210, 210, 150 * s, 0, 7); oc.fill();
+      oc.strokeStyle = 'rgba(255,200,150,.6)';
+      for (let k = 0; k < 6; k++) { oc.beginPath(); for (let a = 0; a < 6.3; a += .1) { const rr = 70 * s + Math.sin(a * 3 + t / 400 + k) * 18; oc.lineTo(210 + Math.cos(a + k) * rr, 210 + Math.sin(a + k) * rr * .8); } oc.stroke(); }
+      requestAnimationFrame(orb);
+    }
+    requestAnimationFrame(orb);
+
+    // CENA: câmera guiada pela rolagem (esfera → mesa → giro → tela)
+    const cena = document.getElementById('cena')!, world = document.getElementById('world')!, leg = document.getElementById('legenda')!, barra = document.getElementById('barra')!;
+    const imgs = [...document.querySelectorAll('#tela img')];
+    const lerp = (a: number, b: number, t: number) => a + (b - a) * Math.min(1, Math.max(0, t));
+    const ease = (t: number) => t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+    const textos = [['A estação do Darwin', 'A energia que conversa comigo.'], ['Onde as ideias viram sistema', 'Fluxos, agentes e dashboards.'], ['Sites e sistemas reais', 'Revela · Agenda Web Pro · site da Agenda']];
+    function cam() {
+      const r = cena.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+      barra.style.width = p * 100 + '%';
+      // fase 1 (0–.35): close na esfera e recuo | fase 2 (.35–.7): giro | fase 3 (.7–1): entra na tela
+      const a = ease(p / .35), b = ease((p - .35) / .35), c = ease((p - .7) / .3);
+      const z = lerp(lerp(lerp(700, -350, a), -250, b), 620, c);
+      const y = lerp(lerp(380, 60, a), 40, c);
+      const ry = lerp(lerp(0, -35, b), 0, c);
+      const rx = lerp(lerp(-10, 8, a), 0, c);
+      world.style.transform = `translateZ(${z}px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(${y}px)`;
+      const fase = p < .35 ? 0 : p < .7 ? 1 : 2;
+      leg.querySelector('h3')!.textContent = textos[fase][0]; leg.querySelector('p')!.textContent = textos[fase][1];
+      const ativo = p < .8 ? 0 : Math.min(imgs.length - 1, Math.floor((p - .8) / .2 * imgs.length));
+      imgs.forEach((im, i) => im.classList.toggle('on', i === ativo));
+    }
+    addEventListener('scroll', cam, { passive: true }); cam();
+  </script>
+</body>
+</html>

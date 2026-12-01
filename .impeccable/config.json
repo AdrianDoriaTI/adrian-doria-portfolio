@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "src/pages/esboco.astro"
+        ],
+        "createdAt": "2026-12-01T20:26:49.380Z",
+        "reason": "Adrian pediu luz laranja da esfera de energia do Darwin; brilho é o conceito do esboço"
+      }
+    ]
+  }
+}
