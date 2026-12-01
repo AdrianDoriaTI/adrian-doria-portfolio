@@ -11,6 +11,21 @@
         ],
         "createdAt": "2026-12-01T20:26:49.380Z",
         "reason": "Adrian pediu luz laranja da esfera de energia do Darwin; brilho é o conceito do esboço"
+      },
+      {
+        "rule": "overused-font",
+        "value": "instrument sans",
+        "createdAt": "2026-12-01T20:27:12.310Z",
+        "reason": "fonte de texto já adotada no site (global.css / DESIGN.md)"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "src/pages/esboco.astro"
+        ],
+        "createdAt": "2026-12-01T20:27:12.577Z",
+        "reason": "esfera de energia do Darwin pedida pelo Adrian; esboço"
       }
     ]
   }
