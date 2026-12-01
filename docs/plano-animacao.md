@@ -32,3 +32,22 @@ Dar ao portfólio um primeiro impacto memorável sem perder clareza nem desempen
 
 ## Etapas
 1. Decisões acima → 2. hero (foto + máscara + loader) → validar → 3. prompts/imagens-base da cena → vídeos → quadros → 4. bloco de rolagem → 5. validar, revisar, publicar.
+
+## Direção decidida pelo Adrian (2026-12-01)
+- Aproveitar a mecânica do hero do Lando (foto + reação ao mouse + camada revelada), trocando o tema corrida por **automação / agentes de IA / tecnologia**.
+- Paleta: azul + branco, com **rastro de luz laranja** que remete à esfera de energia do Darwin (reage ao som). Um trecho do site deve trazer essa esfera.
+- Hero: foto dele + nome. A imagem será refeita no GPT com o prompt abaixo.
+- Sequência na rolagem: na seção de **sistemas web/sites** — câmera se aproxima e gira em torno do cenário até a tela que mostra os sites.
+
+### Prompts da foto (GPT) — gerar as duas com o mesmo enquadramento
+**A (base):** Using the attached photo of me, create a professional portrait for the hero of my personal portfolio website. Keep my face, features, hair, skin tone and expression exactly as they are; do not beautify or change my identity. Framing: head and upper chest, centered, facing the camera with the head turned very slightly (about 10°) to the left, eyes looking at the camera, calm confident half-smile. Clothing: plain dark navy crew-neck t-shirt, no logos. Lighting: soft studio key light from the front-left, subtle cool blue rim light on the right edge of the hair and shoulder, and a faint warm orange rim light on the left edge. Background: perfectly flat solid light gray (#E9EDF2), no texture, no shadows, no objects, so it can be cut out cleanly. Vertical 4:5, highest resolution, sharp focus on the eyes, photorealistic, no text, no watermark.
+**B (camada revelada pelo mouse):** Using the previous image, keep the exact same framing, pose, size and position of my head and body, pixel-aligned. Turn me into a "digital twin" version: my face and shoulders rendered as a glowing holographic wireframe made of thin blue (#3B82F6) mesh lines and small nodes connected like an automation flow, with a few bright orange (#FF8A3D) energy particles and light trails flowing along the lines, like data moving through an AI agent. Keep my facial features recognizable. Same flat solid light gray background (#E9EDF2). No text, no watermark, vertical 4:5, highest resolution.
+
+### Cena da rolagem — "A estação do Darwin" (3 imagens-chave → 2 vídeos no Flow)
+Mesmo estilo nas três: escritório tecnológico à noite, tons azul-escuro e branco, luz laranja da esfera, fotorrealista, 16:9, sem texto, sem pessoas, sem marcas.
+- **K1 — esfera:** extreme close-up of a floating sphere of orange energy, made of swirling light filaments and particles, pulsing like it reacts to sound, deep dark blue background with soft bokeh, cinematic, photorealistic, 16:9, no text.
+- **K2 — o cenário:** wide cinematic shot of a minimalist futuristic workspace at night: a sleek modern laptop open on a dark desk at the center, two thin monitors behind it showing blurred blue dashboards and node-based automation flow diagrams, the same orange energy sphere floating just above and behind the laptop, casting warm orange light on the desk, cool blue ambient light, soft volumetric haze, photorealistic, 16:9, no people, no text, no logos.
+- **K3 — a tela:** the same scene, camera now directly in front of the laptop, very close, the laptop screen filling about 80% of the frame, perfectly frontal and straight, the screen showing a clean bright white and blue website homepage (generic, unreadable), orange glow of the sphere reflecting on the edges of the screen, photorealistic, 16:9, no text.
+- **Vídeo 1 (K1→K2):** the camera slowly pulls back and moves down from the close-up of the orange energy sphere, revealing the futuristic workspace with the laptop and monitors, smooth continuous dolly movement, light trails from the sphere follow the camera, no cuts.
+- **Vídeo 2 (K2→K3):** the camera orbits smoothly about 90 degrees around the desk and then pushes in toward the laptop until its screen fills the frame, frontal, smooth continuous movement, no cuts, the sphere stays above the laptop glowing.
+- No site: o último quadro (tela de frente) faz fusão com os prints **reais** dos sistemas em HTML (carrossel), então o conteúdo da tela gerada não importa.
