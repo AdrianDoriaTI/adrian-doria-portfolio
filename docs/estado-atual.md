@@ -25,6 +25,7 @@ Site publicado em https://adrian-doria-portfolio.vercel.app (cada push na `main`
 5. Enviar ao repo do perfil: `github/perfil/README.md` (alt do banner) e discurso novo do Sobre.
 
 ## Próximo passo
+0. Hero interativo + transição cinematográfica na rolagem: plano em `docs/plano-animacao.md`, aguardando 4 decisões do Adrian (foto em alta, cena, Reanimate, ordem).
 1. Projeto que prove o lado ADM/Financeiro (dashboard Capex/Opex aberto ou fluxo n8n exportável).
 2. Revela: GIF/vídeo curto na vitrine. READMEs dos repos vitrine no padrão (objetivo, como funciona, como foi criado).
 3. `/sf:validar` → `/sf:revisar` → aprovar `DESIGN.md`.
