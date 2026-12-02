@@ -1,6 +1,6 @@
 # Estado atual — Adrian Doria — Portfólio
 
-Atualizado em 2026-11-25. Resumo curto: reescrever o trecho que mudou. Detalhes e decisões antigas: `docs/historico.md`.
+Atualizado em 2026-12-02. Resumo curto: reescrever o trecho que mudou. Detalhes e decisões antigas: `docs/historico.md`.
 
 ## Onde estamos
 Site publicado em https://adrian-doria-portfolio.vercel.app (cada push na `main` publica). Última rodada (11-10): painel em formato de dashboard, "Estudando atualmente" e ícones nos conhecimentos. GitHub é vitrine: README de perfil com banner e repositórios públicos `AdrianDoriaTI`, `revela`, `agenda-web-pro`, `agenda-web-pro-site`, `adrian-doria-portfolio`.
@@ -25,7 +25,7 @@ Site publicado em https://adrian-doria-portfolio.vercel.app (cada push na `main`
 5. Enviar ao repo do perfil: `github/perfil/README.md` (alt do banner) e discurso novo do Sobre.
 
 ## Próximo passo
-0. Hero interativo + transição cinematográfica na rolagem: plano em `docs/plano-animacao.md`, aguardando 4 decisões do Adrian (foto em alta, cena, Reanimate, ordem).
+0. Hero interativo + cena 3D na rolagem, no ramo `esboco-animacao` (não está na `main`/no ar). Direção decidida em 12-01 (azul/branco + rastro laranja da esfera do Darwin; cena "estação do Darwin"), com prompts em `docs/plano-animacao.md`. Esboço em `/esboco` (`src/pages/esboco.astro`). Falta o Adrian gerar as fotos A/B no GPT e as imagens K1–K3 + 2 vídeos no Flow; depois trocar os provisórios do esboço e levar para a página principal.
 1. Projeto que prove o lado ADM/Financeiro (dashboard Capex/Opex aberto ou fluxo n8n exportável).
 2. Revela: GIF/vídeo curto na vitrine. READMEs dos repos vitrine no padrão (objetivo, como funciona, como foi criado).
 3. `/sf:validar` → `/sf:revisar` → aprovar `DESIGN.md`.
