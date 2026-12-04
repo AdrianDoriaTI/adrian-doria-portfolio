@@ -1,11 +1,18 @@
 # Estado atual — Adrian Doria — Portfólio
 
-Atualizado em 2026-12-04. Resumo curto: reescrever o trecho que mudou. Detalhes e decisões antigas: `docs/historico.md`.
+Atualizado em 2026-12-04 (fim da sessão do redesenho v3). Resumo curto: reescrever o trecho que mudou. Detalhes e decisões antigas: `docs/historico.md`.
 
 ## Onde estamos
-**Versão 2 (branch `v2`, prévia https://adrian-doria-portfolio-git-v2-adrian-6db7.vercel.app) REPROVADA como "versão melhorada"** (2026-12-04): o Adrian só aproveitou a divisão dos 3 textos (Sobre → faixa Princípio depois dos conhecimentos → abertura dos Projetos). Não gostou de tirar a faixa de ferramentas do hero (dá destaque imediato às ferramentas; repetir não é problema ali). Mover "Disponível" para a linha do local: aceito. O resto ficou "tudo igual": ele queria um redesenho de verdade.
+**v3 em andamento (branch `v3`, prévia https://adrian-doria-portfolio-git-v3-adrian-6db7.vercel.app, protegida por login da Vercel).** Redesenho completo na direção **A · Editorial escuro**, escolhida pelo Adrian em 2026-12-04 (ver `DESIGN.md`): tema escuro único, Geist + Geist Mono + Instrument Serif itálico, grade de 12 colunas, rótulos `01 — Sobre`, esteira de ferramentas no hero, texto que acende na rolagem, experiência em linhas com período, projetos em linhas grandes e contato gigante. O componente `Painel.astro` saiu e entrou o `Experiencia.astro`; os períodos agora ficam em `perfil.ts`.
 
-Site publicado (versão 1, `main`) em https://adrian-doria-portfolio.vercel.app (cada push na `main` publica). Última rodada (11-10): painel em formato de dashboard, "Estudando atualmente" e ícones nos conhecimentos. GitHub é vitrine: README de perfil com banner e repositórios públicos `AdrianDoriaTI`, `revela`, `agenda-web-pro`, `agenda-web-pro-site`, `adrian-doria-portfolio`.
+Retorno do Adrian sobre a v3 (2026-12-04):
+- Título dos conhecimentos: virou "Negócio & automação" (o "&" em itálico azul faz a junção). Feito.
+- "Feito com Claude Code" no rodapé: removido.
+- **Hero reprovado como está** (foto com filtro azul e círculo revelando a cor "não é suficiente"; nome branco em fonte simples). Ele quer a foto num conceito mais interessante e o nome com posição, design, cor e fonte melhores.
+- Conceito escolhido: **capa de revista** com a foto recortada. Foto sem fundo pronta em `src/assets/adrian-recorte.png` (rembg isnet; falta apagar um resto da lâmpada perto da orelha).
+- Referências MotionSites aprovadas como linha: **3D Portfolio** (melhor: https://motionsites.ai/?prompt=3d-jack-portfolio-hero, saudação gigante atrás do personagem) e **Interactive Portfolio** (razoável: ?prompt=interactive-portfolio). Mais 6 opções enviadas, **aguardando a escolha dele**: living-portrait-hero, dot-portrait, particle-self, 3d-character-studio, ink-reveal, sticker-type (todas em `motionsites.ai/?prompt=<slug>`). Sugestão dada: misturar a saudação gigante + retrato que segue o cursor + janelas de dashboard flutuando.
+
+Site publicado (versão 1, `main`) em https://adrian-doria-portfolio.vercel.app (cada push na `main` publica). A v2 (branch `v2`) foi reprovada; só a divisão dos 3 textos foi mantida.
 
 ## Consolidado
 - Seções (v1, no ar): header, hero, ferramentas, Sobre, fluxo n8n, painel, experiência, projetos, contato. Na v2: header, hero, Sobre, conhecimentos, Princípio, painel (menu "Experiência e formação"), projetos, contato (ver `docs/arquitetura.md`).
@@ -28,11 +35,7 @@ Site publicado (versão 1, `main`) em https://adrian-doria-portfolio.vercel.app 
 5. Enviar ao repo do perfil: `github/perfil/README.md` (alt do banner) e discurso novo do Sobre.
 
 ## Próximo passo
-0. **Refazer o portfólio de verdade** (nova sessão, a partir do branch `v2`), nível igual ou superior a https://pedrolcs.com (ver `docs/referencias-visuais.md`):
-   - Base: dados reais de `src/data/perfil.ts`, a divisão dos 3 textos e o estilo atual como ponto de partida, sem ficar preso a ele.
-   - Usar criatividade, as referências (pedrolcs, getdesign.md, MotionSites, 21st.dev) e as regras "sem cara de IA"; novo layout, tipografia, ritmo e movimento, com cara profissional.
-   - **Manter a faixa de ferramentas no hero.** O plano do hero interativo (`docs/plano-animacao.md`) pode entrar.
-   - Não perguntar nada antes; mostrar na prévia do branch e só publicar (merge na `main`) com aprovação.
+0. **Hero da v3:** receber a escolha da referência (lista acima) e refazer o hero como capa de revista com `adrian-recorte.png` (nome com tipografia forte e larga + "Doria" em serifa itálica azul, faixa de ferramentas embaixo). Depois validar em 375/768/1440, mostrar na prévia e só fazer merge na `main` com aprovação.
 1. Projeto que prove o lado ADM/Financeiro (dashboard Capex/Opex aberto ou fluxo n8n exportável).
 2. Revela: GIF/vídeo curto na vitrine. READMEs dos repos vitrine no padrão.
 
