@@ -80,3 +80,30 @@ if (!reduz && matchMedia('(hover: hover) and (pointer: fine)').matches) {
     });
   });
 }
+
+// Fluxo de conhecimentos: o fio começa a correr quando a seção aparece
+const fluxos = new IntersectionObserver((entries) => {
+  for (const e of entries) e.target.classList.toggle('is-run', e.isIntersecting);
+}, { threshold: 0.15 });
+document.querySelectorAll('[data-flow]').forEach((el) => fluxos.observe(el));
+
+// Texto que acende palavra por palavra conforme a rolagem ([data-acende] > span)
+const blocos = [...document.querySelectorAll<HTMLElement>('[data-acende]')].map((el) => ({ el, palavras: [...el.querySelectorAll('span')] }));
+if (blocos.length) {
+  if (reduz) {
+    blocos.forEach((b) => b.palavras.forEach((s) => s.classList.add('on')));
+  } else {
+    let pendente = false;
+    const acender = () => {
+      pendente = false;
+      for (const { el, palavras } of blocos) {
+        const r = el.getBoundingClientRect();
+        const p = Math.min(Math.max((innerHeight * 0.82 - r.top) / (r.height + innerHeight * 0.3), 0), 1);
+        const n = Math.round(p * palavras.length);
+        palavras.forEach((s, i) => s.classList.toggle('on', i < n));
+      }
+    };
+    addEventListener('scroll', () => { if (!pendente) { pendente = true; requestAnimationFrame(acender); } }, { passive: true });
+    acender();
+  }
+}

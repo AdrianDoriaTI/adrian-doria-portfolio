@@ -112,16 +112,19 @@ export const experiencias = [
   {
     cargo: 'Control Analyst',
     empresa: 'Cencosud S.A.',
+    periodo: 'Dez 2023 — Mai 2026',
     resumo: 'Controle orçamentário de TI: Capex e Opex, provisões, SAP e dashboards em Power BI.',
   },
   {
     cargo: 'Analista Administrativo',
     empresa: 'Stefanini Group',
+    periodo: 'Ago 2022 — Dez 2023',
     resumo: 'Acompanhamento de projetos de TI, compras, notas fiscais e controle financeiro.',
   },
   {
     cargo: 'Assistente Administrativo',
     empresa: 'Randstad Brasil',
+    periodo: 'Nov 2021 — Ago 2022',
     resumo: 'CSC financeiro: compras, pedidos e ajustes fiscais das lojas da Cencosud Brasil.',
   },
 ];

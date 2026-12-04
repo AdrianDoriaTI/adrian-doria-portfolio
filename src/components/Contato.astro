@@ -1,54 +1,48 @@
 ---
 import Icon from './Icon.astro';
 import { perfil } from '../data/perfil';
-
-const canais = [
-  { href: perfil.linkedin, icone: 'linkedin', label: 'LinkedIn', externo: true },
-  { href: perfil.github, icone: 'github', label: 'GitHub', externo: true },
-] as const;
 ---
-<section id="contato" class="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-32">
-  <h2 class="text-[clamp(2.25rem,6vw,4.5rem)] font-semibold">Vamos conversar?</h2>
-  <p class="mt-4 max-w-xl text-muted">Busco oportunidades em administrativo e financeiro, principalmente onde a automação de processos faça diferença.</p>
+<section id="contato" class="contato relative overflow-hidden">
+  <div class="wrap py-24 md:py-40">
+    <p class="label" data-reveal><b>05</b> — Contato</p>
+    <h2 class="mt-8 text-[clamp(3.5rem,12vw,10rem)] leading-[0.9] tracking-[-0.06em]" data-reveal>
+      Vamos <em class="text-accent">conversar?</em>
+    </h2>
+    <p class="mt-8 max-w-[46ch] text-[1.1rem] text-muted" data-reveal style="--d:1">Busco oportunidades em administrativo e financeiro, principalmente onde a automação de processos faça diferença.</p>
 
-  <a
-    href={`mailto:${perfil.email}`}
-    class="email group mt-10 inline-flex max-w-full items-center gap-3 font-display text-[clamp(1.125rem,4.2vw,2.5rem)] font-medium tracking-tight"
-  >
-    <span class="truncate">{perfil.email}</span>
-    <Icon name="arrow" size={28} class="shrink-0 text-accent-ink transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
-  </a>
+    <a href={`mailto:${perfil.email}`} class="email group mt-14 flex max-w-full items-center justify-between gap-4 border-y border-line py-7 md:py-9" data-reveal style="--d:2">
+      <span class="truncate text-[clamp(1.1rem,3.6vw,2.6rem)] tracking-tight">{perfil.email}</span>
+      <span class="seta grid size-12 shrink-0 place-items-center rounded-full border border-line md:size-16"><Icon name="arrow" size={22} /></span>
+    </a>
 
-  <ul class="mt-8 flex flex-wrap gap-3">
-    {canais.map((c) => (
-      <li>
-        <a
-          href={c.href}
-          target={c.externo ? '_blank' : undefined}
-          rel={c.externo ? 'noopener' : undefined}
-          class="inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 font-medium transition-colors hover:border-ink"
-        >
-          <Icon name={c.icone} size={18} /> {c.label}
-        </a>
+    <ul class="mt-2 grid sm:grid-cols-2" data-reveal style="--d:3">
+      <li class="border-b border-line sm:border-r sm:pr-6">
+        <a href={perfil.linkedin} target="_blank" rel="noopener" class="canal"><span class="inline-flex items-center gap-3"><Icon name="linkedin" size={20} /> LinkedIn</span><Icon name="arrow" size={18} /></a>
       </li>
-    ))}
-  </ul>
+      <li class="border-b border-line sm:pl-6">
+        <a href={perfil.github} target="_blank" rel="noopener" class="canal"><span class="inline-flex items-center gap-3"><Icon name="github" size={20} /> GitHub</span><Icon name="arrow" size={18} /></a>
+      </li>
+    </ul>
+  </div>
 </section>
 
 <footer class="border-t border-line">
-  <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-5 py-6 text-sm text-muted md:px-8">
-    <p>© {new Date().getFullYear()} {perfil.nome}</p>
-    <a href="#topo" class="hover:text-ink">Voltar ao topo</a>
+  <div class="wrap flex flex-wrap items-center justify-between gap-3 py-7 font-mono text-[0.78rem] text-muted">
+    <p>© {new Date().getFullYear()} {perfil.nome} · {perfil.local}</p>
+    <p>Feito com Claude Code</p>
+    <a href="#topo" class="py-3 hover:text-ink">Voltar ao topo ↑</a>
   </div>
 </footer>
 
 <style>
-  .email {
-    background-image: linear-gradient(var(--accent), var(--accent));
-    background-size: 0% 0.12em;
-    background-position: 0 92%;
-    background-repeat: no-repeat;
-    transition: background-size 0.5s var(--ease-out-expo);
+  .contato::before {
+    content: ''; position: absolute; z-index: -1; right: -12rem; bottom: -18rem; width: 42rem; height: 42rem; border-radius: 999px;
+    background: radial-gradient(closest-side, color-mix(in oklch, var(--spark) 16%, transparent), transparent);
+    pointer-events: none;
   }
-  .email:hover { background-size: calc(100% - 2.5em) 0.12em; }
+  .email .seta { transition: background-color 0.3s, color 0.3s, transform 0.4s var(--ease-out-expo); }
+  .email:hover .seta { background: var(--accent); color: var(--on-accent); border-color: var(--accent); transform: rotate(45deg); }
+  .email:hover > span:first-child { color: var(--accent); }
+  .canal { display: flex; align-items: center; justify-content: space-between; padding-block: 1.4rem; font-size: 1.15rem; transition: color 0.25s; }
+  .canal:hover { color: var(--accent); }
 </style>
