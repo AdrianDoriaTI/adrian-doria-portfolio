@@ -26,7 +26,7 @@ const kpis = [
   <div class="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
     <div class="max-w-2xl">
       <h2 class="text-[clamp(2rem,5vw,3.25rem)] font-semibold">Meu portfólio em formato de painel</h2>
-      <p class="mt-4 text-muted">Dashboard é o que eu fazia no trabalho. Aqui ele conta a minha história, só com números reais do meu currículo.</p>
+      <p class="mt-4 text-muted">Experiência, formação, conhecimentos e projetos num relance, só com números reais do meu currículo.</p>
     </div>
 
     <div class="painel mt-10 md:mt-14" data-painel>
@@ -152,7 +152,7 @@ const kpis = [
         </section>
       </div>
 
-      <p class="alerta"><Icon name="check" size={14} /> Alerta do painel: este portfólio está dentro do orçamento e sem pendências. 😄</p>
+      <p class="alerta"><Icon name="check" size={14} /> Alerta do painel: este portfólio está dentro do orçamento e sem pendências.</p>
     </div>
   </div>
 </section>
@@ -168,7 +168,7 @@ const kpis = [
   .kpi { padding: 1.1rem 1.25rem; border-right: 1px solid var(--line); border-top: 1px solid var(--line); }
   .kpi:first-child, .kpi:nth-child(2) { border-top: 0; }
   @media (min-width: 900px) { .kpi { border-top: 0; } }
-  .kpi-valor { font-size: clamp(1.8rem, 3.5vw, 2.4rem); font-weight: 600; color: var(--accent-ink); line-height: 1.1; }
+  .kpi-valor { font-variant-numeric: tabular-nums; font-size: clamp(1.8rem, 3.5vw, 2.4rem); font-weight: 600; color: var(--accent-ink); line-height: 1.1; }
   .kpi-rotulo { margin-top: 0.25rem; font-size: 0.82rem; color: var(--muted); }
 
   .grade { display: grid; gap: 1px; background: var(--line); }

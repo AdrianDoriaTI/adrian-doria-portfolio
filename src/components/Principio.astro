@@ -1,0 +1,25 @@
+---
+import { principio } from '../data/perfil';
+---
+<!-- Faixa de destaque: a convicção que liga o financeiro ao painel que vem logo abaixo. -->
+<section aria-label={principio.rotulo} class="principio">
+  <div class="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
+    <blockquote class="max-w-[30ch] font-display text-[clamp(1.75rem,4.4vw,3.25rem)] leading-[1.12] font-medium tracking-tight" data-reveal>
+      {principio.texto}
+    </blockquote>
+    <p class="nota mt-10 flex items-center gap-3 text-sm">
+      <span class="traco h-px w-10" aria-hidden="true"></span>
+      Por isso o resumo abaixo é um painel, como os que eu montava no trabalho.
+    </p>
+  </div>
+</section>
+
+<style>
+  /* Escura nos dois temas (no escuro, um degrau acima do fundo), para marcar a pausa na leitura. */
+  .principio { background: oklch(21% 0.03 250); color: oklch(97% 0.006 230); }
+  :global([data-theme='dark']) .principio { background: oklch(20.5% 0.025 245); border-block: 1px solid var(--line); }
+  .nota { color: oklch(80% 0.02 240); }
+  .traco { background: oklch(81% 0.11 225); }
+  :global(.js) .principio blockquote { opacity: 0.35; transition: opacity 1.1s var(--ease-out-expo); }
+  :global(.js) .principio blockquote.is-in { opacity: 1; }
+</style>

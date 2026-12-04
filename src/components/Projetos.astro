@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
-import { perfil, projetos } from '../data/perfil';
+import { perfil, projetos, processos } from '../data/perfil';
 import printPortfolio from '../assets/projetos/portfolio.png';
 import printAgenda from '../assets/projetos/agenda.png';
 import printAgendaSite from '../assets/projetos/agenda-site.png';
@@ -11,7 +11,15 @@ const imagens = { portfolio: printPortfolio, agenda: printAgenda, agendaSite: pr
 ---
 <section id="projetos" class="border-t border-line bg-surface">
   <div class="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
-    <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+    <!-- Abertura: como cheguei à automação. Leva direto aos projetos. -->
+    <div class="grid gap-6 border-b border-line pb-14 md:pb-20 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16" data-reveal>
+      <p class="font-display text-[clamp(1.6rem,3.4vw,2.4rem)] leading-[1.2] font-medium tracking-tight">{processos.abertura}</p>
+      <div class="flex flex-col gap-4 text-muted lg:pt-2">
+        {processos.paragrafos.map((t) => <p>{t}</p>)}
+      </div>
+    </div>
+
+    <div class="mt-14 flex flex-col gap-6 md:mt-20 md:flex-row md:items-end md:justify-between">
       <div class="max-w-xl">
         <h2 class="text-[clamp(2rem,5vw,3.25rem)] font-semibold">O que eu já construí</h2>
         <p class="mt-4 text-muted">Projetos reais. Abra, teste e veja como funcionam.</p>

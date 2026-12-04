@@ -6,7 +6,7 @@ export const perfil = {
   cargo: 'Analista Administrativo e Financeiro',
   frase: ['4 anos em administrativo e financeiro,', 'e agora me desenvolvendo em automação e IA.'],
   resumo:
-    'Experiência em análise financeira, controle orçamentário, compras e dashboards em empresa multinacional. Atualmente estudando e desenvolvendo projetos próprios em automação e IA, e estou disponível para novas oportunidades.',
+    'Experiência em análise financeira, controle orçamentário, compras e dashboards em empresa multinacional. Atualmente estudando e desenvolvendo projetos próprios em automação e IA.',
   local: 'Nossa Senhora do Socorro, SE',
   email: 'adrian.doria454@outlook.com',
   linkedin: 'https://www.linkedin.com/in/adriandoria454',
@@ -14,20 +14,28 @@ export const perfil = {
   disponivel: 'Disponível para novas oportunidades',
 };
 
-// "Sobre": três tempos (o que eu sei, a virada, a prova). O último leva aos projetos.
+// Os três textos do Adrian ficam espalhados pela página, cada um num formato:
+// sobre (abertura), principio (faixa de destaque depois dos conhecimentos) e processos (abre os projetos).
 export const sobre = {
-  titulo: 'Financeiro e automação',
-  // tipo 'citacao' = frase em destaque, em linha própria.
-  // tipo 'citacao' = frase em destaque, em linha própria.
-  paragrafos: [
-    { tipo: 'texto', texto: 'Mais de quatro anos em administrativo e financeiro numa multinacional, exercendo atividades na área de finanças e depois na TI, com relação a controle de orçamento, pagamentos mensais e esporádicos de diversos fornecedores com foco nos projetos da área, novas contratações de serviço, compras de equipamentos, ciclo de compras e notas fiscais e relatórios.' },
-    { tipo: 'citacao', texto: 'Controle financeiro é necessário porque o que não se acompanha só aparece quando já não há o que corrigir. Quando orçamento e investimentos ficam visíveis, a decisão se apoia em fatos.' },
-    { tipo: 'texto', texto: 'Melhorar processos sempre me atraiu, e foi nessa busca que cheguei à automação e IA. Hoje me desenvolvo na área com vibe coding: entendo o que precisa ser feito, busco o melhor caminho, escolho as ferramentas certas e uso o Claude Code de forma inteligente e com critério, acompanhando cada etapa, da criação às melhorias e à manutenção. Tenho formação em Análise e Desenvolvimento de Sistemas e projetos próprios, como fluxos em n8n para Agentes de IA no WhatsApp, sistema web de agendamento, sites e um gerador de imagens com IA local. Valorizo o que construí até aqui e enxergo com grandes expectativas o que ainda está por vir.' },
-  ],
+  titulo: 'Mais de 4 anos no financeiro de grandes empresas',
+  texto: 'Mais de quatro anos em administrativo e financeiro numa multinacional, exercendo atividades na área de finanças e depois na TI, com relação a controle de orçamento, pagamentos mensais e esporádicos de diversos fornecedores com foco nos projetos da área, novas contratações de serviço, compras de equipamentos, ciclo de compras e notas fiscais e relatórios.',
   numeros: [
     { valor: 4, sufixo: '+', rotulo: 'anos em administrativo e financeiro' },
     { valor: 3, sufixo: '', rotulo: 'empresas de grande porte' },
     { valor: 3, sufixo: '', rotulo: 'projetos no ar disponíveis para você conferir' },
+  ],
+};
+
+export const principio = {
+  rotulo: 'Por que controle financeiro',
+  texto: 'Controle financeiro é necessário porque o que não se acompanha só aparece quando já não há o que corrigir. Quando orçamento e investimentos ficam visíveis, a decisão se apoia em fatos.',
+};
+
+export const processos = {
+  abertura: 'Melhorar processos sempre me atraiu, e foi nessa busca que cheguei à automação e IA.',
+  paragrafos: [
+    'Hoje me desenvolvo na área com vibe coding: entendo o que precisa ser feito, busco o melhor caminho, escolho as ferramentas certas e uso o Claude Code de forma inteligente e com critério, acompanhando cada etapa, da criação às melhorias e à manutenção.',
+    'Tenho formação em Análise e Desenvolvimento de Sistemas e projetos próprios, como fluxos em n8n para Agentes de IA no WhatsApp, sistema web de agendamento, sites e um gerador de imagens com IA local. Valorizo o que construí até aqui e enxergo com grandes expectativas o que ainda está por vir.',
   ],
 };
 

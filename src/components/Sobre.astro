@@ -1,7 +1,7 @@
 ---
 import { sobre } from '../data/perfil';
 ---
-<section id="sobre" class="mx-auto max-w-6xl px-5 pb-20 md:px-8 md:pb-28">
+<section id="sobre" class="mx-auto max-w-6xl border-t border-line px-5 pt-16 pb-20 md:px-8 md:pt-24 md:pb-28">
   <div class="grid gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-20">
     <div class="lg:sticky lg:top-28 lg:self-start">
       <h2 class="text-[clamp(2rem,5vw,3.25rem)] font-semibold">{sobre.titulo}</h2>
@@ -19,14 +19,9 @@ import { sobre } from '../data/perfil';
     </div>
 
     <div class="flex flex-col gap-8 md:gap-10">
-      {sobre.paragrafos.map((p) => (
-        <p
-          class:list={['story font-display text-[clamp(1.3rem,2.6vw,1.75rem)] leading-[1.35] font-medium tracking-tight', { 'story--citacao': p.tipo === 'citacao' }]}
-          data-reveal
-        >{p.texto}</p>
-      ))}
-      <a href="#projetos" class="group inline-flex items-center gap-2 self-start font-medium text-accent-ink underline-offset-4 hover:underline">
-        Ver os projetos
+      <p class="story font-display text-[clamp(1.3rem,2.6vw,1.75rem)] leading-[1.35] font-medium tracking-tight" data-reveal>{sobre.texto}</p>
+      <a href="#conhecimentos" class="group inline-flex items-center gap-2 self-start font-medium text-accent-ink underline-offset-4 hover:underline">
+        Ver o que eu sei fazer
         <span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-y-0.5">↓</span>
       </a>
     </div>
@@ -41,5 +36,4 @@ import { sobre } from '../data/perfil';
     transition: color 0.9s var(--ease-out-expo), opacity 0.9s var(--ease-out-expo);
   }
   :global(.js) .story.is-in { color: var(--ink); opacity: 1; }
-  .story--citacao { padding-left: 1.25rem; border-left: 2px solid var(--accent); font-style: italic; }
 </style>

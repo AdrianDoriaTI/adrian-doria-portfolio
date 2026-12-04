@@ -39,14 +39,15 @@ Regra: azul claro nunca é cor de texto sobre fundo claro; usar `--accent-ink`.
 - Botões em pílula: primário = fundo `--accent`; secundário = borda `--line`, hover borda `--ink`.
 - Chips de conhecimento: pílula com borda `--line`.
 - Foto: cantos 1.75rem sobre um fundo de pontos (grade de 18px, tom `--accent-ink`, some nas bordas), como a tela do n8n. Substituiu o bloco azul inclinado, que parecia um cartão clicável.
-- Faixa de ferramentas: 6 miniaturas (Excel, Power BI, Dashboards, n8n, Sites, Claude) abaixo do hero; 3 colunas no mobile, 6 a partir de `sm`. Logos em cor de marca (n8n/Claude via simple-icons; Excel/Power BI simplificados em `src/data/logos.ts`).
+- Faixa Princípio: fundo escuro fixo nos dois temas (`oklch(21% 0.03 250)`; no escuro, um degrau acima do fundo com borda), frase em display grande, nota com traço azul. Única faixa escura da página: marca a pausa entre conhecimentos e painel.
+- Disponibilidade: texto na linha do local com ponto verde estático (sem pílula nem brilho acima do título).
 - Projetos: linhas com imagem 16:10 à esquerda e texto à direita (empilha no mobile); sem print, painel `--accent-soft` com fundo de pontos e ícone do projeto.
 - Hero no mobile: botão de e-mail em largura total; LinkedIn e GitHub na linha de baixo.
 - Ícones: SVG de traço único 1.75 (estilo Lucide) em `src/components/Icon.astro`.
 
 ## Movimento
 - Hero: a frase entra palavra por palavra (uma vez); resumo e botões logo depois; os pontos atrás da foto têm paralaxe leve.
-- Sobre: parágrafos "acendem" (de `--muted` para `--ink`) ao entrar na tela; contadores sobem até o valor uma vez.
+- Sobre: o texto "acende" (de `--muted` para `--ink`) ao entrar na tela; contadores sobem até o valor uma vez. Princípio: a frase sai de 35% para 100% de opacidade.
 - Projetos: sobem ao entrar; a tela tem paralaxe dentro da moldura e a moldura inclina sob o mouse (só com mouse).
 - Fluxo: ao entrar na tela, o fluxo "executa" — fios preenchem em sequência, selos aparecem, um pulso percorre os fios em loop.
 - Paralaxe só a partir de 768px. Código em `src/scripts/motion.ts`.
@@ -54,4 +55,4 @@ Regra: azul claro nunca é cor de texto sobre fundo claro; usar `--accent-ink`.
 - Micro: hover leve em botões/nós; sublinhado animado no e-mail.
 
 ## Evitado (de propósito)
-Barras de % de habilidade, eyebrows acima de títulos, numeração de seções, texto em gradiente, glow neon.
+Barras de % de habilidade, eyebrows acima de títulos, numeração de seções, texto em gradiente, glow neon, gradiente roxo/azul, emoji em títulos e textos, selo/pílula com brilho acima do título, conteúdo repetido em duas seções.
