@@ -17,11 +17,11 @@ export const perfil = {
 // Os três textos do Adrian ficam espalhados pela página, cada um num formato:
 // sobre (abertura), principio (faixa de destaque depois dos conhecimentos) e processos (abre os projetos).
 export const sobre = {
-  titulo: 'Mais de 4 anos no financeiro de grandes empresas',
+  titulo: 'Mais de 4 anos no financeiro de uma grande empresa',
   texto: 'Mais de quatro anos em administrativo e financeiro numa multinacional, exercendo atividades na área de finanças e depois na TI, com relação a controle de orçamento, pagamentos mensais e esporádicos de diversos fornecedores com foco nos projetos da área, novas contratações de serviço, compras de equipamentos, ciclo de compras e notas fiscais e relatórios.',
   numeros: [
     { valor: 4, sufixo: '+', rotulo: 'anos em administrativo e financeiro' },
-    { valor: 3, sufixo: '', rotulo: 'empresas de grande porte' },
+    { valor: 3, sufixo: '', rotulo: 'cargos na mesma multinacional' },
     { valor: 3, sufixo: '', rotulo: 'projetos no ar disponíveis para você conferir' },
   ],
 };
