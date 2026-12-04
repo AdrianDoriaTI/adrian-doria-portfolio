@@ -6,7 +6,8 @@ Atualizado em 2026-12-04 (fim da sessão do redesenho v3). Resumo curto: reescre
 **v3 em andamento (branch `v3`, prévia https://adrian-doria-portfolio-git-v3-adrian-6db7.vercel.app, protegida por login da Vercel).** Redesenho completo na direção **A · Editorial escuro**, escolhida pelo Adrian em 2026-12-04 (ver `DESIGN.md`): tema escuro único, Geist + Geist Mono + Instrument Serif itálico, grade de 12 colunas, rótulos `01 — Sobre`, esteira de ferramentas no hero, texto que acende na rolagem, experiência em linhas com período, projetos em linhas grandes e contato gigante. O componente `Painel.astro` saiu e entrou o `Experiencia.astro`; os períodos agora ficam em `perfil.ts`.
 
 Retorno do Adrian sobre a v3 (2026-12-04):
-- Título dos conhecimentos: virou "Negócio & automação" (o "&" em itálico azul faz a junção). Feito.
+- Título dos conhecimentos: o "&" ficou feio; agora é "Onde o negócio encontra a automação". Sobre: "no financeiro de uma grande empresa" (sempre a mesma empresa, mesmo terceirizado) e o número virou "3 cargos na mesma multinacional".
+- Segurança: `vercel.json` com cabeçalhos na `main` (no ar), `v2` e `v3`.
 - "Feito com Claude Code" no rodapé: removido.
 - **Hero reprovado como está** (foto com filtro azul e círculo revelando a cor "não é suficiente"; nome branco em fonte simples). Ele quer a foto num conceito mais interessante e o nome com posição, design, cor e fonte melhores.
 - Conceito escolhido: **capa de revista** com a foto recortada. Foto sem fundo pronta em `src/assets/adrian-recorte.png` (rembg isnet; falta apagar um resto da lâmpada perto da orelha).
