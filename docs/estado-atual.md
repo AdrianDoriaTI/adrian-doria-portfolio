@@ -34,6 +34,14 @@ Site publicado (versão 1, `main`) em https://adrian-doria-portfolio.vercel.app 
 3. Botão "Baixar currículo" (precisa do PDF) e og:image.
 4. Faixa de ferramentas: **fica no hero** (decisão do Adrian, 2026-12-04).
 5. Enviar ao repo do perfil: `github/perfil/README.md` (alt do banner) e discurso novo do Sobre.
+6. **Ideia em espera: cubo mágico** (2026-12-05, "não vamos fazer agora"). Um cubo 3x3 que gira as camadas e forma uma imagem por face (Finanças, IA, Automação, Web), passando de uma para outra.
+   - Com scroll: seção presa na tela, cada trecho de rolagem gira para a próxima face, com o texto da área ao lado. Sugestão de lugar: a seção de conhecimentos.
+   - Sem scroll: gira sozinho a cada ~4 s, pausa no hover e dá para arrastar. Cabe no hero ou ao lado do Sobre.
+   - Técnica: CSS 3D + GSAP (leve, recomendado) ou Three.js (mais realista, ~150 KB a mais).
+   - Tempo real: 1 a 2 h até a prévia na Vercel; a versão simples (cubo inteiro girando, sem fatias) sai em ~30 min. O que pesa: a rotação por fatias (~30–40 min), as imagens (simples, porque a grade 3x3 picota os detalhes) e os testes.
+   - Ideia do Adrian a avaliar: um caminho mais simples, como vídeo do cubo gravado ou animado com prints/edição por cima, tocando no site (ou como sequência de frames no scroll).
+   - Cuidados: prefers-reduced-motion mostra as imagens paradas, e o cubo é o único efeito forte da página.
+   - Falta decidir: com ou sem scroll e quais 4 a 6 temas.
 
 ## Próximo passo
 0. **Hero da v3:** receber a escolha da referência (lista acima) e refazer o hero como capa de revista com `adrian-recorte.png` (nome com tipografia forte e larga + "Doria" em serifa itálica azul, faixa de ferramentas embaixo). Depois validar em 375/768/1440, mostrar na prévia e só fazer merge na `main` com aprovação.
