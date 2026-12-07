@@ -25,7 +25,8 @@ Editorial e sóbrio, em tema escuro único: tipografia grande, grade de 12 colun
 Header → Hero → 01 Sobre → 02 Financeiro (ciclo da requisição ao relatório) → 03 Experiência → 04 Conhecimentos → Princípio → 05 Projetos (abertura, **Darwin**, **Revela**, grade "Sistemas e sites no ar") → 06 Contato.
 - **Hero (capa de revista):** "ADRIAN" gigante atrás, foto de estúdio recortada (`adrian-hero.png`), "Doria" em serifa itálica azul na frente; texto e botões à esquerda; dois cartões de vidro e disponibilidade à direita; faixa de ferramentas na base.
 - **Darwin:** identidade própria (preto quente + laranja), esfera 3D portada do app real, 4 passos que mudam o estado dela, telas reais.
-- **Revela:** modelo 3D girável (`public/modelos/personagem.glb`) ao lado da imagem de entrada.
+- **Revela:** abre pela interface (tela inicial com os fluxos); o 3D vem depois como "novidade", com o modelo girável (`public/modelos/personagem.glb`) e a imagem de entrada.
+- **Sobrenome do hero:** Playfair Display 900 itálico. **Surgimento ao rolar:** `[data-reveal]` sobe de baixo; títulos `h2` sobem palavra a palavra.
 - Projetos no formato problema → solução.
 
 ## Movimento

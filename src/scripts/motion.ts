@@ -1,6 +1,36 @@
 // Movimento do site, em um só lugar. Tudo é opcional: sem JS ou com movimento reduzido, o conteúdo já está visível.
 const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// Textos soltos que também surgem de baixo ao rolar
+document.querySelectorAll<HTMLElement>('.passo > *, #conhecimentos details, a.group[href*="github"]').forEach((el, i) => {
+  el.dataset.reveal = '';
+  el.style.setProperty('--d', String(i % 4));
+});
+
+// Títulos: separa em palavras para cada uma subir em sequência
+if (!reduz) {
+  document.querySelectorAll<HTMLElement>('h2[data-reveal]').forEach((titulo) => {
+    let i = 0;
+    const nos = document.createTreeWalker(titulo, NodeFilter.SHOW_TEXT);
+    const textos: Text[] = [];
+    while (nos.nextNode()) textos.push(nos.currentNode as Text);
+    for (const texto of textos) {
+      const pedacos = texto.data.split(/(\s+)/).map((p) => {
+        if (!p.trim()) return p;
+        const mascara = document.createElement('span');
+        const palavra = document.createElement('span');
+        mascara.className = 'pal';
+        mascara.style.setProperty('--i', String(i++));
+        palavra.textContent = p;
+        mascara.append(palavra);
+        return mascara;
+      });
+      texto.replaceWith(...pedacos);
+    }
+    titulo.dataset.reveal = 'palavras';
+  });
+}
+
 // Revelar ao entrar na tela ([data-reveal] ganha .is-in)
 const revelar = new IntersectionObserver(
   (entries) => {
@@ -10,7 +40,7 @@ const revelar = new IntersectionObserver(
       revelar.unobserve(e.target);
     }
   },
-  { rootMargin: '0px 0px -18% 0px', threshold: 0.2 },
+  { rootMargin: '0px 0px -10% 0px' },
 );
 document.querySelectorAll('[data-reveal]').forEach((el) => revelar.observe(el));
 

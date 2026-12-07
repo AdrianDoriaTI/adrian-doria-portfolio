@@ -6,7 +6,7 @@ const palavras = principio.texto.split(' ');
   <div class="wrap py-24 md:py-40">
     <p class="label" data-reveal>{principio.rotulo}</p>
     <blockquote class="acende mt-8 max-w-[24ch] text-[clamp(2rem,5.2vw,4.4rem)] leading-[1.05] tracking-[-0.04em]" data-acende>
-      {palavras.map((w, i) => <><span class:list={[{ serif: i >= palavras.length - 6 }]}>{w}</span>{' '}</>)}
+      {palavras.map((w, i) => <><span class:list={[{ serif: i >= palavras.length - 6 }]}>{i === 0 ? '“' : ''}{w}{i === palavras.length - 1 ? '”' : ''}</span>{' '}</>)}
     </blockquote>
   </div>
   <span class="fio" aria-hidden="true"></span>

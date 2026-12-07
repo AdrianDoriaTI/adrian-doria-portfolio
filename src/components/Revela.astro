@@ -7,26 +7,21 @@ import tela from '../assets/projetos/revela.png';
 ---
 <section id="revela" class="border-t border-line" aria-labelledby="revela-titulo">
   <div class="wrap py-24 md:py-36">
-    <div class="grid gap-12 lg:grid-cols-12 lg:gap-10">
-      <div class="lg:col-span-5">
+    <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+      <div class="lg:col-span-4">
         <p class="label" data-reveal><b>Projeto pessoal</b> · em evolução</p>
-        <h2 id="revela-titulo" class="mt-5 text-[clamp(3.5rem,9vw,7rem)] leading-[0.9] tracking-[-0.055em]" data-reveal>Revela</h2>
-        <p class="mt-6 max-w-[30ch] text-[clamp(1.3rem,2.2vw,1.7rem)] leading-snug tracking-tight" data-reveal>{revela.frase}</p>
-        <dl class="mt-8 flex flex-col gap-5" data-reveal>
+        <h2 id="revela-titulo" class="mt-5 text-[clamp(3.5rem,8vw,6rem)] leading-[0.9] tracking-[-0.055em]" data-reveal>Revela</h2>
+        <p class="mt-6 max-w-[30ch] text-[clamp(1.3rem,2vw,1.55rem)] leading-snug tracking-tight" data-reveal>{revela.frase}</p>
+        <dl class="mt-8 flex flex-col gap-5" data-reveal style="--d:1">
           <div><dt class="label">O problema</dt><dd class="mt-1.5 text-muted">{revela.problema}</dd></div>
           <div><dt class="label">A solução</dt><dd class="mt-1.5">{revela.solucao}</dd></div>
         </dl>
       </div>
-
-      <figure class="estudio lg:col-span-7" data-reveal>
-        <div class="palco" data-modelo="/modelos/personagem.glb">
-          <span class="carregando">Carregando o modelo 3D…</span>
-        </div>
-        <div class="entrada">
-          <Image src={entrada} alt="Imagem usada como entrada: personagem de terno visto de frente" widths={[180, 300]} sizes="9rem" />
-          <span>Entrada: 1 imagem</span>
-        </div>
-        <figcaption>Modelo 3D gerado no meu computador, reduzido para a web. Arraste para girar.</figcaption>
+      <figure class="print lg:col-span-8" data-reveal>
+        <a href={revela.link} target="_blank" rel="noopener" aria-label="Sobre o Revela no GitHub">
+          <Image src={tela} alt="Tela inicial do Revela, com os fluxos de criação para escolher e o campo para escrever o pedido" widths={[640, 960, 1440, 1920]} sizes="(min-width: 1024px) 54rem, 100vw" />
+        </a>
+        <figcaption>Tela inicial: escolha um fluxo ou escreva o pedido</figcaption>
       </figure>
     </div>
 
@@ -40,16 +35,26 @@ import tela from '../assets/projetos/revela.png';
       ))}
     </ul>
 
-    <div class="mt-10 grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
-      <a href={revela.link} target="_blank" rel="noopener" class="print block lg:col-span-7" aria-label="Sobre o Revela no GitHub" data-reveal>
-        <Image src={tela} alt="Tela do programa Revela" widths={[480, 800, 1200]} sizes="(min-width: 1024px) 46rem, 100vw" />
-      </a>
-      <div class="lg:col-span-5" data-reveal style="--d:1">
-        <ul class="flex flex-wrap gap-x-4 gap-y-1 font-mono text-[0.78rem] text-muted" aria-label="Tecnologias do Revela">
+    <div class="mt-20 grid items-center gap-10 lg:grid-cols-12 md:mt-28">
+      <div class="lg:col-span-5">
+        <p class="estado andamento" data-reveal>Novidade</p>
+        <h3 class="mt-4 text-[clamp(2.2rem,4.4vw,3.4rem)]" data-reveal>{revela.tresD.titulo}</h3>
+        <p class="mt-5 max-w-[40ch] text-[1.1rem] text-muted" data-reveal style="--d:1">{revela.tresD.texto}</p>
+        <ul class="mt-8 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[0.78rem] text-muted" aria-label="Tecnologias do Revela" data-reveal style="--d:2">
           {revela.tags.map((t) => <li>{t}</li>)}
         </ul>
-        <a href={revela.link} target="_blank" rel="noopener" class="btn btn-ghost mt-5"><Icon name="github" size={16} /> Sobre o projeto</a>
+        <div data-reveal style="--d:2"><a href={revela.link} target="_blank" rel="noopener" class="btn btn-ghost mt-5"><Icon name="github" size={16} /> Sobre o projeto</a></div>
       </div>
+      <figure class="estudio lg:col-span-7" data-reveal>
+        <div class="palco" data-modelo="/modelos/personagem.glb">
+          <span class="carregando">Carregando o modelo 3D…</span>
+        </div>
+        <div class="entrada">
+          <Image src={entrada} alt="Imagem usada como entrada: personagem de terno visto de frente" widths={[180, 300]} sizes="9rem" />
+          <span>Entrada: 1 imagem</span>
+        </div>
+        <figcaption>Modelo 3D gerado no meu computador, reduzido para a web. Arraste para girar.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -66,9 +71,11 @@ import tela from '../assets/projetos/revela.png';
   .estado { font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); }
   .estado::before { content: '● '; }
   .andamento { color: var(--spark); }
-  .print { overflow: hidden; border-radius: 1.1rem; border: 1px solid var(--line); }
+  .print { margin: 0; overflow: hidden; border-radius: 1.1rem; border: 1px solid #2e2820; background: #0f0d0b; box-shadow: 0 40px 80px -48px #000; }
+  .print a { display: block; overflow: hidden; }
   .print :global(img) { display: block; width: 100%; height: auto; transition: scale 0.7s var(--ease-out-expo); }
-  .print:hover :global(img) { scale: 1.03; }
+  .print a:hover :global(img) { scale: 1.02; }
+  .print figcaption { border-top: 1px solid #2e2820; padding: 0.8rem 1.1rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
 </style>
 
 <script>
