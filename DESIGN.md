@@ -1,6 +1,6 @@
 # DESIGN — Adrian Doria — Portfólio
 
-**Status:** v3 "Editorial escuro" (opção A escolhida pelo Adrian em 2026-12-04), em prévia no branch `v3`. Referência de nível: https://pedrolcs.com. Fonte do código: `src/styles/global.css` e `src/components/`.
+**Status:** v4 "Capa de revista" (2026-12-07), sobre a base editorial escura (v3), no branch `v3`, aguardando o ok para publicar. Referência de nível: https://pedrolcs.com. Fonte do código: `src/styles/global.css` e `src/components/`.
 
 ## Ideia central
 Editorial e sóbrio, em tema escuro único: tipografia grande, grade de 12 colunas, rótulos em mono com índice (`01 — Sobre`) e muito respiro. Azul é o acento; um fio laranja (energia, ligado ao Darwin) aparece só em detalhes de movimento.
@@ -22,14 +22,18 @@ Editorial e sóbrio, em tema escuro único: tipografia grande, grade de 12 colun
 - Escala: nome `clamp(4.25rem,13vw,11.5rem)`; H2 `clamp(2.4rem,6vw,4.75rem)`; nome de projeto `clamp(2.2rem,5.5vw,4.5rem)`; contato `clamp(3.5rem,12vw,10rem)`.
 
 ## Estrutura
-Header fixo (vidro ao rolar; menu em tela cheia abaixo de 1024px) → Hero (nome gigante, frase, local + disponível, botões, retrato; **faixa de ferramentas em esteira na base do hero**) → 01 Sobre (texto que acende + números grandes) → 02 Conhecimentos (3 colunas Negócio → Dados → Automação ligadas por fio; itens abrem com `details`; "Estudando agora") → Princípio (frase grande que acende) → 03 Experiência (linha por empresa com período, cargo e resumo; formação e cursos) → 04 Projetos (abertura + linhas numeradas com print grande e Objetivo/Como fiz) → 05 Contato (título gigante, e-mail em linha, LinkedIn/GitHub).
+Header → Hero → 01 Sobre → 02 Financeiro (ciclo da requisição ao relatório) → 03 Experiência → 04 Conhecimentos → Princípio → 05 Projetos (abertura, **Darwin**, **Revela**, grade "Sistemas e sites no ar") → 06 Contato.
+- **Hero (capa de revista):** "ADRIAN" gigante atrás, foto de estúdio recortada (`adrian-hero.png`), "Doria" em serifa itálica azul na frente; texto e botões à esquerda; dois cartões de vidro e disponibilidade à direita; faixa de ferramentas na base.
+- **Darwin:** identidade própria (preto quente + laranja), esfera 3D portada do app real, 4 passos que mudam o estado dela, telas reais.
+- **Revela:** modelo 3D girável (`public/modelos/personagem.glb`) ao lado da imagem de entrada.
+- Projetos no formato problema → solução.
 
 ## Movimento
-- Hero: letras do nome sobem de dentro da linha; retrato abre de baixo para cima. Retrato monocromático azulado; **círculo segue o mouse e revela a foto colorida**, com anel laranja. Sem mouse, o círculo passeia sozinho.
-- Esteira de ferramentas contínua (pausa no hover).
-- Texto do Sobre e do Princípio acende palavra por palavra conforme a rolagem; números contam uma vez; fio laranja corre no fluxo e na borda do Princípio.
-- Projetos: paralaxe do print dentro da moldura, inclinação sob o mouse, botão de abrir surge no hover.
-- `prefers-reduced-motion`: tudo estático e visível. Código: `src/scripts/motion.ts` e scripts dos componentes.
+- Hero: letras sobem, foto entra de baixo, "Doria" se escreve; camadas se deslocam com o mouse (profundidade) e o nome sobe devagar na rolagem.
+- Financeiro: no desktop a seção fica presa e as etapas correm na horizontal, com a linha preenchendo; no celular, linha vertical.
+- Experiência: linha do tempo que preenche. Sobre e Princípio acendem palavra por palavra. Projetos: paralaxe e inclinação.
+- 3D (three.js) baixado só quando a seção se aproxima e desenhado só quando visível.
+- `prefers-reduced-motion`: tudo estático e visível.
 
 ## Evitado (de propósito)
 Barras de % de habilidade, gradiente roxo/azul, texto em gradiente, emoji, selo com brilho acima do título, três cartões iguais com ícone em bolinha, conteúdo repetido (a faixa de ferramentas no hero é repetição aceita pelo Adrian).

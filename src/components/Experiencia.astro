@@ -7,9 +7,9 @@ import { experiencias, formacao, certificacoes } from '../data/perfil';
     <h2 class="max-w-[16ch] text-[clamp(2.4rem,6vw,4.75rem)] lg:col-span-9" data-reveal>Onde aprendi <em class="text-accent">na prática</em></h2>
   </div>
 
-  <ol class="linha mt-16 md:mt-24" data-linha>
+  <ol class="linha mt-16 md:mt-24" data-progresso>
     {experiencias.map((xp, i) => (
-      <li class="xp grid gap-3 border-t border-line py-9 md:py-12 lg:grid-cols-12 lg:gap-8" data-reveal style={`--d:${i}`}>
+      <li class="etapa xp grid gap-3 border-t border-line py-9 md:py-12 lg:grid-cols-12 lg:gap-8" data-reveal style={`--d:${i}`}>
         <p class="font-mono text-[0.8rem] tracking-wide text-muted uppercase lg:col-span-3 lg:pt-3">
           <span class="marco" aria-hidden="true"></span>{xp.periodo}
         </p>
@@ -38,7 +38,11 @@ import { experiencias, formacao, certificacoes } from '../data/perfil';
 </section>
 
 <style>
-  .linha { position: relative; }
+  .linha { position: relative; padding-left: 1.5rem; }
+  .linha::before, .linha::after { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--line); }
+  .linha::after { background: linear-gradient(var(--accent), var(--spark)); transform-origin: top; transform: scaleY(var(--p, 1)); }
+  :global(.js) .xp .marco { background: var(--faint); box-shadow: none; transition: background-color 0.3s, box-shadow 0.3s; }
+  :global(.js) .xp:global(.on) .marco { background: var(--accent); box-shadow: 0 0 0 4px color-mix(in oklch, var(--accent) 18%, transparent); }
   .marco { display: inline-block; width: 0.5rem; height: 0.5rem; margin-right: 0.75rem; border-radius: 999px; background: var(--accent); vertical-align: 0.1em; box-shadow: 0 0 0 4px color-mix(in oklch, var(--accent) 18%, transparent); }
   .xp h3 { transition: color 0.3s; }
   .xp:hover h3 { color: var(--accent); }

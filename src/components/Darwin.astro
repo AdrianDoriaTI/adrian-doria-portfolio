@@ -1,0 +1,153 @@
+---
+import { Image } from 'astro:assets';
+import { darwin, processos } from '../data/perfil';
+import logo from '../assets/darwin/logo.png';
+import esfera from '../assets/darwin/esfera.png';
+import chat from '../assets/darwin/chat.png';
+import metricas from '../assets/darwin/metricas.png';
+---
+<section class="border-t border-line">
+  <div class="wrap py-24 md:py-36">
+    <div class="grid gap-10 lg:grid-cols-12 lg:gap-8">
+      <p class="label lg:col-span-3" data-reveal><b>05</b> — Projetos</p>
+      <div class="lg:col-span-9">
+        <h2 class="max-w-[20ch] text-[clamp(2rem,4.6vw,3.6rem)] leading-[1.08]" data-reveal>{processos.abertura}</h2>
+        <div class="mt-10 grid gap-6 text-muted md:grid-cols-2 md:gap-10" data-reveal style="--d:1">
+          {processos.paragrafos.map((t) => <p>{t}</p>)}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="darwin" class="darwin" aria-labelledby="darwin-titulo">
+  <div class="wrap pt-24 md:pt-32">
+    <p class="label" data-reveal><b>Projeto principal</b> · em evolução</p>
+    <div class="mt-6 flex items-center gap-5" data-reveal>
+      <Image src={logo} alt="" width={59} height={59} class="rounded-2xl" />
+      <h2 id="darwin-titulo" class="text-[clamp(3.75rem,13vw,11rem)] leading-[0.85] tracking-[-0.06em]">Darwin</h2>
+    </div>
+    <p class="mt-8 max-w-[30ch] text-[clamp(1.4rem,2.8vw,2.2rem)] leading-[1.2] tracking-tight" data-reveal style="--d:1">{darwin.frase}</p>
+    <dl class="mt-12 grid max-w-[60rem] gap-8 md:grid-cols-2" data-reveal style="--d:2">
+      <div class="border-t border-line pt-5">
+        <dt class="label">O problema</dt>
+        <dd class="mt-3 text-muted">{darwin.problema}</dd>
+      </div>
+      <div class="border-t border-line pt-5">
+        <dt class="label">A solução</dt>
+        <dd class="mt-3">{darwin.solucao}</dd>
+      </div>
+    </dl>
+  </div>
+
+  <div class="wrap cena" data-cena>
+    <div class="lado-esfera">
+      <div class="palco" data-orbe>
+        <Image src={esfera} alt="Esfera de energia do Darwin, com dois olhos" widths={[320, 420]} sizes="22rem" class="reserva" />
+      </div>
+      <p class="estado" aria-hidden="true" data-estado>{darwin.passos[0].rotulo}</p>
+    </div>
+    <ol>
+      {darwin.passos.map((p, i) => (
+        <li class="passo" data-passo={p.estado} data-rotulo={p.rotulo}>
+          <p class="font-mono text-xs text-faint">0{i + 1} / 0{darwin.passos.length}</p>
+          <h3 class="mt-4 text-[clamp(2rem,3.6vw,3.2rem)]">{p.titulo}</h3>
+          <p class="mt-5 max-w-[36ch] text-[1.1rem] text-muted">{p.texto}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+
+  <div class="wrap pt-12 pb-24 md:pb-36">
+    <div class="grid items-start gap-5 lg:grid-cols-12">
+      <figure class="print lg:col-span-7" data-reveal>
+        <Image src={chat} alt="Tela real do Darwin: conversa com o passo a passo de um pedido enviado a outro projeto" widths={[480, 720, 967]} sizes="(min-width: 1024px) 46rem, 100vw" />
+        <figcaption>Tela real: o pedido saindo do Darwin para o projeto</figcaption>
+      </figure>
+      <div class="flex flex-col gap-5 lg:col-span-5">
+        <figure class="print" data-reveal style="--d:1">
+          <Image src={metricas} alt="Tela real do Darwin: uso do computador e consumo de IA por projeto" widths={[480, 720, 917]} sizes="(min-width: 1024px) 32rem, 100vw" />
+          <figcaption>Consumo de IA por projeto e uso do computador, ao vivo</figcaption>
+        </figure>
+        <p class="curiosidade" data-reveal style="--d:2">{darwin.curiosidade}</p>
+        <ul class="flex flex-wrap gap-2 font-mono text-[0.78rem] text-muted" aria-label="Tecnologias do Darwin">
+          {darwin.tags.map((t) => <li class="rounded-full border border-line px-3 py-1">{t}</li>)}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* O Darwin tem identidade própria: preto quente e laranja */
+  .darwin { --paper: #070403; --surface: #130b07; --line: #2c1c12; --accent: #ffa347; background: var(--paper); }
+  .cena { display: grid; gap: 0 2rem; margin-top: 3rem; }
+  .lado-esfera { position: sticky; top: 4rem; z-index: 2; display: flex; height: 44svh; flex-direction: column; align-items: center; background: linear-gradient(var(--paper) 82%, transparent); }
+  .palco { position: relative; width: 100%; flex: 1; min-height: 0; display: grid; place-items: center; overflow: hidden; touch-action: pan-y; cursor: grab; }
+  .palco:active { cursor: grabbing; }
+  .palco > :global(*) { grid-area: 1 / 1; }
+  .palco :global(.reserva) { width: auto; height: 100%; max-height: 22rem; object-fit: contain; mix-blend-mode: screen; }
+  .palco:global(.vivo) :global(.reserva) { display: none; }
+  /* o brilho morre antes da borda do canvas */
+  .palco :global(canvas) { mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); }
+  .estado { margin-block: 0.25rem 1rem; border: 1px solid color-mix(in oklch, var(--accent) 55%, transparent); border-radius: 999px; padding: 0.3rem 1.1rem; font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent); }
+  .passo { display: flex; min-height: 52svh; flex-direction: column; justify-content: center; }
+  :global(.js) .passo { opacity: 0.25; transition: opacity 0.5s; }
+  :global(.js) .passo:global(.on) { opacity: 1; }
+  @media (min-width: 1024px) {
+    .cena { grid-template-columns: 7fr 5fr; }
+    .lado-esfera { top: 0; height: 100vh; align-self: start; justify-content: center; background: var(--paper); }
+    .palco { flex: 0 0 min(38rem, 74vh); }
+    .passo { min-height: 80vh; }
+  }
+  .print { margin: 0; overflow: hidden; border-radius: 1.1rem; border: 1px solid var(--line); background: var(--surface); }
+  .print :global(img) { display: block; width: 100%; height: auto; }
+  .print figcaption { border-top: 1px solid var(--line); padding: 0.7rem 1rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
+  .curiosidade { font-family: var(--font-serif); font-style: italic; font-size: clamp(1.4rem, 2.2vw, 1.9rem); line-height: 1.25; color: var(--accent); }
+  @media (prefers-reduced-motion: reduce) { :global(.js) .passo { opacity: 1; } }
+</style>
+
+<script>
+  import type { Estado } from '../scripts/orbe';
+
+  const cena = document.querySelector<HTMLElement>('[data-cena]');
+  const palco = document.querySelector<HTMLElement>('[data-orbe]');
+  const rotulo = document.querySelector<HTMLElement>('[data-estado]');
+  if (cena && palco && rotulo) {
+    const passos = [...cena.querySelectorAll<HTMLElement>('[data-passo]')];
+    let orbe: { definir(e: Estado): void; ativo(s: boolean): void } | null = null;
+    let atual = passos[0];
+    let carregando = false;
+    let visivel = false;
+
+    const marcar = (el: HTMLElement) => {
+      atual = el;
+      passos.forEach((p) => p.classList.toggle('on', p === el));
+      rotulo.textContent = el.dataset.rotulo!;
+      orbe?.definir(el.dataset.passo as Estado);
+    };
+    marcar(atual);
+
+    // Passo ativo = o que cruza a faixa de leitura (no celular ela fica abaixo da esfera)
+    const faixa = matchMedia('(min-width: 1024px)').matches ? '-49% 0px -49% 0px' : '-72% 0px -27% 0px';
+    const leitura = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) marcar(e.target as HTMLElement); }), { rootMargin: faixa });
+    passos.forEach((p) => leitura.observe(p));
+
+    // A cena 3D só é baixada quando a seção se aproxima, e só desenha quando visível
+    new IntersectionObserver(async ([e]) => {
+      visivel = e.isIntersecting;
+      if (visivel && !carregando) {
+        carregando = true;
+        try {
+          const { criarOrbe } = await import('../scripts/orbe');
+          orbe = criarOrbe(palco);
+          palco.classList.add('vivo');
+          marcar(atual);
+        } catch {
+          return; // sem WebGL: fica a imagem
+        }
+      }
+      orbe?.ativo(visivel);
+    }, { rootMargin: '300px 0px' }).observe(cena);
+  }
+</script>

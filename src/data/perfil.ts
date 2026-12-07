@@ -22,7 +22,7 @@ export const sobre = {
   numeros: [
     { valor: 4, sufixo: '+', rotulo: 'anos em administrativo e financeiro' },
     { valor: 3, sufixo: '', rotulo: 'cargos na mesma multinacional' },
-    { valor: 3, sufixo: '', rotulo: 'projetos no ar disponíveis para você conferir' },
+    { valor: 5, sufixo: '', rotulo: 'sites no ar, contando este, para você conferir' },
   ],
 };
 
@@ -35,7 +35,7 @@ export const processos = {
   abertura: 'Melhorar processos sempre me atraiu, e foi nessa busca que cheguei à automação e IA.',
   paragrafos: [
     'Hoje me desenvolvo na área com vibe coding: entendo o que precisa ser feito, busco o melhor caminho, escolho as ferramentas certas e uso o Claude Code de forma inteligente e com critério, acompanhando cada etapa, da criação às melhorias e à manutenção.',
-    'Tenho formação em Análise e Desenvolvimento de Sistemas e projetos próprios, como fluxos em n8n para Agentes de IA no WhatsApp, sistema web de agendamento, sites e um gerador de imagens com IA local. Valorizo o que construí até aqui e enxergo com grandes expectativas o que ainda está por vir.',
+    'Tenho formação em Análise e Desenvolvimento de Sistemas e projetos próprios, como fluxos em n8n para Agentes de IA no WhatsApp, sistema web de agendamento, sites, um gerador de imagens e modelos 3D com IA local e o Darwin, meu assistente de voz. Valorizo o que construí até aqui e enxergo com grandes expectativas o que ainda está por vir.',
   ],
 };
 
@@ -140,66 +140,83 @@ export const certificacoes = {
   itens: ['Dashboard com Power BI', 'Dashboards Financeiros', 'Análise Financeira Eficiente', 'SQLite Online: instruções SQL'],
 };
 
-// Projetos. links.demo = ver funcionando; links.detalhes = página do projeto no GitHub (explicação, sem código).
-// Todos foram criados com IA (Claude Code): o Adrian define o objetivo e as regras e valida o resultado.
+// Ciclo que acompanhei no financeiro: a vitrine do lado administrativo (só atividades reais, sem números inventados).
+export const ciclo = [
+  { titulo: 'Requisição', onde: 'SAP', texto: 'A necessidade vira requisição de compra, ligada ao projeto e ao centro de custo certos.' },
+  { titulo: 'Pedido de compra', onde: 'SAP', texto: 'Pedido emitido e acompanhado: contratações de serviço e compras de equipamentos.' },
+  { titulo: 'Nota fiscal', onde: 'SAP', texto: 'Lançamento individual das notas de fornecedores e acompanhamento até o pagamento.' },
+  { titulo: 'Pagamento', onde: 'Previsões', texto: 'Previsão e acompanhamento de pagamentos mensais e esporádicos de diversos fornecedores.' },
+  { titulo: 'Provisão e ajustes', onde: 'Capex · Opex', texto: 'Provisões e reclassificações de contas e centros de custo, separando investimento de despesa.' },
+  { titulo: 'Relatório e decisão', onde: 'KSB1 · Excel · Power BI', texto: 'Orçamento consolidado em relatórios e dashboards para a gestão decidir com base em fatos.' },
+];
+
+// Darwin, o projeto principal. Cada passo muda o estado da esfera.
+export const darwin = {
+  frase: 'Meu assistente pessoal de voz. Eu falo, ele leva o pedido ao projeto certo, acompanha e traz a resposta.',
+  problema: 'Eu tinha vários projetos, cada um numa janela, e precisava abrir um por um para pedir qualquer coisa.',
+  solucao: 'Uma conversa só, no computador ou no celular, que coordena todos eles e só faz o que é arriscado com a minha aprovação.',
+  passos: [
+    { estado: 'listening', rotulo: 'Escutando', titulo: 'Eu falo ou escrevo', texto: 'Voz em tempo real ou chat, no computador ou pelo Telegram. A esfera reage enquanto escuta.' },
+    { estado: 'thinking', rotulo: 'Pensando', titulo: 'Ele entende o pedido', texto: 'Identifica de qual projeto se trata: automações, sites, imagens, vídeos ou arquivos.' },
+    { estado: 'executing', rotulo: 'Executando', titulo: 'Delega e acompanha', texto: 'O pedido vai para o Claude Code de cada projeto, com arquivos, ferramentas e regras próprias. Cada passo aparece na tela.' },
+    { estado: 'speaking', rotulo: 'Falando', titulo: 'Responde, e eu aprovo', texto: 'Traz o resultado de volta. Publicar, enviar ou apagar só acontece com o meu sim.' },
+  ],
+  curiosidade: 'Foi o próprio Darwin que publicou, com a minha aprovação, o post em que apresentei ele no LinkedIn.',
+  tags: ['Claude Code', 'Voz em tempo real', 'Sistema multiagente', 'n8n', 'Telegram'],
+} as const;
+
+export const revela = {
+  frase: 'Estúdio de criação com IA que roda no meu próprio computador, em português.',
+  problema: 'Gerar imagens e modelos 3D costuma exigir assinatura, créditos e envio dos arquivos para a nuvem.',
+  solucao: 'Um programa instalado, com chat simples, que escolhe o modelo certo e gera tudo localmente numa placa de 8 GB.',
+  recursos: [
+    { titulo: 'Imagens conversando', estado: 'Funcionando', texto: 'Escreva ou fale o que quer, com foto de referência se precisar.' },
+    { titulo: 'Imagem para modelo 3D', estado: 'Funcionando', texto: 'No estilo de Meshy e Tripo: uma imagem vira um modelo girável, com download em .glb.' },
+    { titulo: 'Vídeos curtos', estado: 'Em progresso', texto: 'Já gera clipes curtos, ainda bem limitados pelo hardware.' },
+  ],
+  tags: ['Claude Code', 'ComfyUI', 'IA local'],
+  link: 'https://github.com/AdrianDoriaTI/revela',
+};
+
+// Demais projetos. Todos criados com IA (Claude Code): o Adrian define o objetivo e as regras e valida o resultado.
 export const projetos = [
   {
     nome: 'Agenda Web Pro',
-    icone: 'calendar',
-    frase: 'Sistema de agendamento online para barbearias.',
-    objetivo: 'Tirar a agenda do caderno e do WhatsApp: o cliente marca sozinho e o barbeiro vê o dia e o financeiro.',
-    detalhe:
-      'Tem página para o cliente, painel do barbeiro, equipe e comissão por profissional. Eu defini as regras do negócio (como o horário é liberado, como a comissão é calculada) e criei o sistema com o Claude Code, com automações em n8n e banco PostgreSQL.',
-    tags: ['Criado com Claude Code', 'n8n', 'PostgreSQL', 'Regras de negócio'],
-    status: 'No ar',
     imagem: 'agenda',
-    links: {
-      demo: null,
-      detalhes: 'https://github.com/AdrianDoriaTI/agenda-web-pro',
-    },
-  },
-  {
-    nome: 'Site Agenda Web Pro',
-    icone: 'globe',
-    frase: 'O site que apresenta o sistema, com uma demonstração dentro da página.',
-    objetivo: 'Mostrar o Agenda Web Pro para o dono de barbearia entender e testar em poucos minutos.',
-    detalhe:
-      'A demonstração usa dados fictícios e tem tema claro e escuro. Eu desenhei a página e o texto, e criei o site com o Claude Code. Está publicado na internet.',
-    tags: ['Criado com Claude Code', 'Astro', 'Tailwind', 'Cloudflare', 'Site publicado'],
     status: 'No ar',
-    imagem: 'agendaSite',
-    links: {
-      demo: 'https://www.agendawebpro.com.br/site/barbearias/',
-      detalhes: 'https://github.com/AdrianDoriaTI/agenda-web-pro-site',
-    },
+    problema: 'Agenda no caderno e no WhatsApp, sem visão do dia nem do financeiro.',
+    solucao: 'Sistema em que o cliente marca sozinho e o barbeiro vê agenda, equipe, comissão e caixa.',
+    tags: ['n8n', 'PostgreSQL', 'Regras de negócio'],
+    links: [
+      { rotulo: 'Ver o site', url: 'https://www.agendawebpro.com.br/site/barbearias/' },
+      { rotulo: 'Sobre o sistema', url: 'https://github.com/AdrianDoriaTI/agenda-web-pro' },
+    ],
   },
   {
-    nome: 'Revela',
-    icone: 'bot',
-    frase: 'Gerador de imagens com IA que funciona no próprio computador, em português.',
-    objetivo: 'Criar imagens conversando, sem pagar assinatura e sem enviar nada para a nuvem.',
-    detalhe:
-      'Você escreve ou fala o que quer, e a IA monta o pedido e gera a imagem. Eu defini como deveria funcionar e criei com o Claude Code, usando modelos de IA que rodam local.',
-    tags: ['Criado com Claude Code', 'IA local', 'ComfyUI'],
-    status: 'Projeto pessoal',
-    imagem: 'revela',
-    links: {
-      demo: null,
-      detalhes: 'https://github.com/AdrianDoriaTI/revela',
-    },
+    nome: 'Sistemas, sites e agentes',
+    imagem: 'vendas',
+    status: 'Em melhoria',
+    problema: 'Pequenos negócios precisam de presença e automação, e não sabem por onde começar.',
+    solucao: 'Meu portfólio de vendas, com os serviços e trabalhos. Ainda não é a versão final.',
+    tags: ['Vendas', 'Astro', 'WebGL'],
+    links: [{ rotulo: 'Visitar', url: 'https://adrian-doria-site.adriandoria.workers.dev' }],
   },
   {
-    nome: 'Este portfólio',
-    icone: 'layers',
-    frase: 'O site que você está vendo.',
-    objetivo: 'Apresentar minha experiência, meus conhecimentos e meus projetos de forma clara.',
-    detalhe: 'Eu escolhi o conteúdo, o visual e o jeito de contar a história, e construí com o Claude Code. Tema claro e escuro, no celular e no computador.',
-    tags: ['Criado com Claude Code', 'Astro', 'Tailwind', 'Site publicado'],
-    status: 'Você está aqui',
-    imagem: 'portfolio',
-    links: {
-      demo: null,
-      detalhes: 'https://github.com/AdrianDoriaTI/adrian-doria-portfolio',
-    },
+    nome: 'Ponto Certo',
+    imagem: 'hamburgueria',
+    status: 'Demonstração',
+    problema: 'Hamburgueria que recebe pedido solto por mensagem.',
+    solucao: 'Site com cardápio e pedido que chega pronto no WhatsApp. Marca fictícia, para demonstração.',
+    tags: ['Cardápio', 'Pedido', 'Cloudflare'],
+    links: [{ rotulo: 'Abrir demonstração', url: 'https://ponto-certo-demo.adriandoria.workers.dev' }],
+  },
+  {
+    nome: 'Imobiliária Horizonte',
+    imagem: 'imobiliaria',
+    status: 'Demonstração',
+    problema: 'Anúncio com poucas fotos não deixa o cliente imaginar o imóvel.',
+    solucao: 'Site com imóveis em 3D e simulação de financiamento. Imobiliária fictícia, para demonstração.',
+    tags: ['3D', 'Simulador', 'Cloudflare'],
+    links: [{ rotulo: 'Abrir demonstração', url: 'https://imobiliaria-horizonte-demo.adriandoria.workers.dev' }],
   },
 ];

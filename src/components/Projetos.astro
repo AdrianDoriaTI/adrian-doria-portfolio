@@ -1,91 +1,48 @@
 ---
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
-import { perfil, projetos, processos } from '../data/perfil';
-import printPortfolio from '../assets/projetos/portfolio.png';
-import printAgenda from '../assets/projetos/agenda.png';
-import printAgendaSite from '../assets/projetos/agenda-site.png';
-import printRevela from '../assets/projetos/revela.png';
+import { perfil, projetos } from '../data/perfil';
+import agenda from '../assets/projetos/agenda.png';
+import vendas from '../assets/projetos/vendas.png';
+import hamburgueria from '../assets/projetos/hamburgueria.png';
+import imobiliaria from '../assets/projetos/imobiliaria.png';
 
-const imagens = { portfolio: printPortfolio, agenda: printAgenda, agendaSite: printAgendaSite, revela: printRevela } as const;
+const imagens = { agenda, vendas, hamburgueria, imobiliaria } as const;
 ---
-<section id="projetos" class="border-t border-line">
+<section class="border-t border-line" aria-labelledby="outros-titulo">
   <div class="wrap py-24 md:py-36">
-    <!-- Abertura: como cheguei à automação. Leva direto aos projetos. -->
-    <div class="grid gap-10 lg:grid-cols-12 lg:gap-8">
-      <p class="label lg:col-span-3" data-reveal><b>04</b> — Projetos</p>
-      <div class="lg:col-span-9">
-        <p class="max-w-[22ch] text-[clamp(2rem,4.6vw,3.6rem)] leading-[1.08] tracking-[-0.035em]" data-reveal>{processos.abertura}</p>
-        <div class="mt-10 grid gap-6 text-muted md:grid-cols-2 md:gap-10" data-reveal style="--d:1">
-          {processos.paragrafos.map((t) => <p>{t}</p>)}
-        </div>
-      </div>
-    </div>
+    <h2 id="outros-titulo" class="max-w-[16ch] text-[clamp(2.4rem,6vw,4.75rem)]" data-reveal>Sistemas e sites <em class="text-accent">no ar</em></h2>
 
-    <div class="mt-24 flex flex-col md:mt-32">
+    <ul class="mt-14 grid gap-x-8 gap-y-16 md:mt-20 md:grid-cols-2">
       {projetos.map((p, i) => (
-        <article class="projeto border-t border-line py-12 md:py-16" data-reveal>
-          <header class="flex flex-wrap items-baseline gap-x-6 gap-y-2">
-            <span class="font-mono text-sm text-faint">0{i + 1}</span>
-            <h3 class="flex-1 text-[clamp(2.2rem,5.5vw,4.5rem)] tracking-[-0.05em]">{p.nome}</h3>
-            <span class="status font-mono text-xs tracking-wide uppercase">{p.status}</span>
-          </header>
-
-          <div class="mt-8 grid gap-8 md:mt-10 lg:grid-cols-12 lg:gap-10">
-            <a
-              href={p.links.demo ?? p.links.detalhes}
-              target="_blank"
-              rel="noopener"
-              aria-label={`Abrir ${p.nome}`}
-              class="moldura block lg:col-span-7"
-              data-tilt
-            >
-              <span class="visual relative block aspect-[16/10] overflow-hidden rounded-[1.1rem]">
-                <span class="tela block size-full" data-parallax="0.05">
-                  <Image
-                    src={imagens[p.imagem as keyof typeof imagens]}
-                    alt={`Tela do projeto ${p.nome}`}
-                    widths={[480, 800, 1200, 1600]}
-                    sizes="(min-width: 1024px) 46rem, 100vw"
-                    class="size-full object-cover object-top"
-                  />
-                </span>
-                <span class="abrir" aria-hidden="true"><Icon name="arrow" size={20} /></span>
+        <li class="flex min-w-0 flex-col" data-reveal style={`--d:${i % 2}`}>
+          <a href={p.links[0].url} target="_blank" rel="noopener" class="moldura block" aria-label={`Abrir ${p.nome}`} data-tilt>
+            <span class="visual relative block aspect-[16/10] overflow-hidden rounded-[1.1rem]">
+              <span class="tela block size-full" data-parallax="0.04">
+                <Image src={imagens[p.imagem as keyof typeof imagens]} alt={`Tela do projeto ${p.nome}`} widths={[480, 800, 1200]} sizes="(min-width: 768px) 40rem, 100vw" class="size-full object-cover object-top" />
               </span>
-            </a>
-
-            <div class="flex min-w-0 flex-col lg:col-span-5">
-              <p class="text-[clamp(1.2rem,1.8vw,1.45rem)] leading-snug tracking-tight">{p.frase}</p>
-              <dl class="mt-6 flex flex-col gap-4 text-[0.97rem]">
-                <div>
-                  <dt class="label">Objetivo</dt>
-                  <dd class="mt-1.5">{p.objetivo}</dd>
-                </div>
-                <div>
-                  <dt class="label">Como fiz</dt>
-                  <dd class="mt-1.5 text-muted">{p.detalhe}</dd>
-                </div>
-              </dl>
-              <ul class="mt-6 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[0.78rem] text-muted" aria-label={`Ferramentas de ${p.nome}`}>
-                {p.tags.map((t) => <li class="tag">{t}</li>)}
-              </ul>
-              <div class="mt-8 flex flex-wrap gap-2 lg:mt-auto lg:pt-8">
-                {p.links.demo && (
-                  <a href={p.links.demo} target="_blank" rel="noopener" class="btn btn-primary py-2.5! text-sm">
-                    <Icon name="play" size={15} /> Ver ao vivo
-                  </a>
-                )}
-                <a href={p.links.detalhes} target="_blank" rel="noopener" class="btn btn-ghost py-2.5! text-sm">
-                  <Icon name="github" size={15} /> Sobre o projeto
-                </a>
-              </div>
-            </div>
+              <span class="abrir" aria-hidden="true"><Icon name="arrow" size={20} /></span>
+            </span>
+          </a>
+          <div class="mt-6 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <h3 class="text-[clamp(1.7rem,2.8vw,2.4rem)]">{p.nome}</h3>
+            <span class:list={['status', { andamento: p.status === 'Em melhoria' }]}>{p.status}</span>
           </div>
-        </article>
+          <p class="mt-4 text-muted">{p.problema}</p>
+          <p class="mt-2">{p.solucao}</p>
+          <ul class="mt-4 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[0.78rem] text-muted" aria-label={`Ferramentas de ${p.nome}`}>
+            {p.tags.map((t) => <li>{t}</li>)}
+          </ul>
+          <div class="mt-auto flex flex-wrap gap-2 pt-6">
+            {p.links.map((l, j) => (
+              <a href={l.url} target="_blank" rel="noopener" class:list={['btn py-2.5! text-sm', j === 0 ? 'btn-primary' : 'btn-ghost']}>{l.rotulo} <Icon name="arrow" size={15} /></a>
+            ))}
+          </div>
+        </li>
       ))}
-    </div>
+    </ul>
 
-    <a href={perfil.github} target="_blank" rel="noopener" class="group flex items-center justify-between border-y border-line py-8 text-[clamp(1.4rem,3vw,2.2rem)] tracking-tight transition-colors hover:text-accent">
+    <a href={perfil.github} target="_blank" rel="noopener" class="group mt-20 flex items-center justify-between border-y border-line py-8 text-[clamp(1.4rem,3vw,2.2rem)] tracking-tight transition-colors hover:text-accent">
       Todos os repositórios no GitHub
       <Icon name="arrow" size={28} class="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
     </a>
@@ -99,15 +56,10 @@ const imagens = { portfolio: printPortfolio, agenda: printAgenda, agendaSite: pr
   .moldura .visual { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.6s var(--ease-out-expo); }
   .moldura :global(img) { transition: filter 0.5s; filter: saturate(0.85) brightness(0.92); }
   .moldura:hover :global(img) { filter: none; }
-  .abrir {
-    position: absolute; right: 1rem; bottom: 1rem;
-    display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 999px;
-    background: var(--ink); color: var(--paper);
-    transform: scale(0.6); opacity: 0; transition: transform 0.4s var(--ease-out-expo), opacity 0.3s;
-  }
+  .abrir { position: absolute; right: 1rem; bottom: 1rem; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 999px; background: var(--ink); color: var(--paper); transform: scale(0.6); opacity: 0; transition: transform 0.4s var(--ease-out-expo), opacity 0.3s; }
   .moldura:hover .abrir, .moldura:focus-visible .abrir { transform: scale(1); opacity: 1; }
-  .status { color: var(--accent); }
+  .status { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
   .status::before { content: '● '; }
-  .tag { white-space: nowrap; }
+  .andamento { color: var(--spark); }
   @media (prefers-reduced-motion: reduce) { .tela { scale: 1; } }
 </style>

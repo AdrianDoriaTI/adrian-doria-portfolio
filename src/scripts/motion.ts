@@ -107,3 +107,24 @@ if (blocos.length) {
     acender();
   }
 }
+
+// Progresso de rolagem ([data-progresso]): define --p (0 a 1) e acende as etapas já alcançadas.
+// Com o valor "fixo" e o primeiro filho preso (sticky), o progresso é o da rolagem presa.
+const trechos = [...document.querySelectorAll<HTMLElement>('[data-progresso]')].map((el) => ({ el, itens: [...el.querySelectorAll<HTMLElement>('.etapa')] }));
+if (trechos.length) {
+  const limitar = (v: number) => Math.min(Math.max(v, 0), 1);
+  let marcado = false;
+  const medir = () => {
+    marcado = false;
+    for (const { el, itens } of trechos) {
+      const r = el.getBoundingClientRect();
+      const preso = el.dataset.progresso === 'fixo' && getComputedStyle(el.firstElementChild!).position === 'sticky';
+      const p = reduz ? 1 : preso ? limitar((-r.top / (r.height - innerHeight) - 0.06) / 0.86) : limitar((innerHeight * 0.7 - r.top) / r.height);
+      el.style.setProperty('--p', p.toFixed(4));
+      itens.forEach((it, i) => it.classList.toggle('on', reduz || (preso ? i <= p * (itens.length - 1) + 0.35 : it.getBoundingClientRect().top < innerHeight * 0.7)));
+    }
+  };
+  addEventListener('scroll', () => { if (!marcado) { marcado = true; requestAnimationFrame(medir); } }, { passive: true });
+  addEventListener('resize', medir);
+  medir();
+}
