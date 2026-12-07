@@ -3,7 +3,7 @@
 Atualizado em 2026-12-07. Resumo curto: reescrever o trecho que mudou. Detalhes e decisões antigas: `docs/historico.md`.
 
 ## Onde estamos
-**v4 pronta no branch `v3`, aguardando o ok do Adrian para publicar** (prévia https://adrian-doria-portfolio-git-v3-adrian-6db7.vercel.app, protegida por login da Vercel). Hero "capa de revista", seção Financeiro, Darwin com a esfera 3D real, Revela com modelo 3D girável e grade com Agenda Web Pro, portfólio de vendas (marcado "Em melhoria") e as duas demos (ver `DESIGN.md`). Validada em 390, 768, 1024, 1366 e 1440 px, sem erro de console com a CSP aplicada.
+**v4 pronta no branch `v3`, muito elogiada pelo Adrian (2026-12-07); faltam ajustes finos que ele vai passar e o ok para publicar** (prévia https://adrian-doria-portfolio-git-v3-adrian-6db7.vercel.app, protegida por login da Vercel). Hero "capa de revista", seção Financeiro, Darwin com a esfera 3D real, Revela com modelo 3D girável e grade com Agenda Web Pro, portfólio de vendas (marcado "Em melhoria") e as duas demos (ver `DESIGN.md`). Validada em 390, 768, 1024, 1366 e 1440 px, sem erro de console com a CSP aplicada.
 
 Site publicado (versão 1, `main`) em https://adrian-doria-portfolio.vercel.app: cada push na `main` publica. **Publicar = merge de `v3` na `main`, só com o ok dele.**
 
@@ -21,7 +21,7 @@ Site publicado (versão 1, `main`) em https://adrian-doria-portfolio.vercel.app:
 - Não publicar a cada detalhe; só ao fechar uma parte maior.
 
 ## Pendente
-1. **Ok para publicar** a v4 (merge `v3` → `main`).
+1. **Ajustes finos** do Adrian e depois o **ok para publicar** (merge `v3` → `main`). Perguntados e sem resposta: se "o ciclo que acompanhei de ponta a ponta" (Financeiro) é fiel; se o print de consumo do Darwin pode mostrar o nome "Buscador de Vagas".
 2. Botão "Baixar currículo" (precisa do PDF dele).
 3. Resumo profissional: idiomas e "fechamento contábil" só com confirmação.
 4. Print do Revela é antigo (mostra "Vídeo em breve"); trocar por um com a tela 3D quando o programa estiver aberto.
