@@ -1,48 +1,49 @@
 ---
 import { experiencias, formacao, certificacoes } from '../data/perfil';
 ---
-<section id="experiencia" class="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
-  <div class="grid gap-12 lg:grid-cols-[1fr_20rem] lg:gap-20">
-    <div>
-      <h2 class="text-[clamp(2rem,5vw,3.25rem)] font-semibold">Experiência profissional</h2>
+<section id="experiencia" class="wrap py-24 md:py-36">
+  <div class="grid gap-10 lg:grid-cols-12 lg:gap-8">
+    <p class="label lg:col-span-3" data-reveal><b>03</b> — Experiência</p>
+    <h2 class="max-w-[16ch] text-[clamp(2.4rem,6vw,4.75rem)] lg:col-span-9" data-reveal>Onde aprendi <em class="text-accent">na prática</em></h2>
+  </div>
 
-      <ol class="mt-10 border-t border-line">
-        {experiencias.map((xp) => (
-          <li class="xp grid gap-1 border-b border-line py-6 md:grid-cols-[11rem_1fr] md:gap-8">
-            <p class="text-sm font-medium text-accent-ink md:pt-1.5">{xp.empresa}</p>
-            <div>
-              <h3 class="text-xl font-semibold tracking-tight">{xp.cargo}</h3>
-              <p class="mt-1.5 max-w-[60ch] text-muted">{xp.resumo}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
+  <ol class="linha mt-16 md:mt-24" data-progresso>
+    {experiencias.map((xp, i) => (
+      <li class="etapa xp grid gap-3 border-t border-line py-9 md:py-12 lg:grid-cols-12 lg:gap-8" data-reveal style={`--d:${i}`}>
+        <p class="font-mono text-[0.8rem] tracking-wide text-muted uppercase lg:col-span-3 lg:pt-3">
+          <span class="marco" aria-hidden="true"></span>{xp.periodo}
+        </p>
+        <div class="lg:col-span-5">
+          <h3 class="text-[clamp(2rem,4.4vw,3.6rem)] tracking-[-0.045em]">{xp.empresa}</h3>
+          <p class="mt-2 text-accent">{xp.cargo}</p>
+        </div>
+        <p class="max-w-[40ch] text-muted lg:col-span-4 lg:pt-3">{xp.resumo}</p>
+      </li>
+    ))}
+  </ol>
+
+  <div class="grid gap-6 border-t border-line pt-12 md:grid-cols-2 md:gap-8 md:pt-16">
+    <div class="rounded-2xl bg-surface p-7 md:p-9" data-reveal>
+      <p class="label">Formação</p>
+      <p class="mt-6 text-[clamp(1.5rem,2.6vw,2rem)] leading-tight tracking-tight">{formacao.curso}</p>
+      <p class="mt-3 font-mono text-sm text-muted">{formacao.instituicao} · {formacao.periodo}</p>
     </div>
-
-    <aside class="flex flex-col gap-8 self-start rounded-2xl border border-line bg-surface p-6 lg:mt-3">
-      <div>
-        <h2 class="text-xl font-semibold">Formação</h2>
-        <p class="mt-3 font-medium">{formacao.curso}</p>
-        <p class="text-sm text-muted">{formacao.instituicao} · <span class="tabular-nums">{formacao.periodo}</span></p>
-      </div>
-      <div>
-        <h2 class="text-xl font-semibold">Certificações <span class="font-normal text-muted">· {certificacoes.emissor}</span></h2>
-        <ul class="mt-3 flex flex-col gap-2">
-          {certificacoes.itens.map((c) => (
-            <li class="flex gap-3 text-[0.9375rem]">
-              <span class="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
-              {c}
-            </li>
-          ))}
-        </ul>
-      </div>
-    </aside>
+    <div class="rounded-2xl bg-surface p-7 md:p-9" data-reveal style="--d:1">
+      <p class="label">Cursos · {certificacoes.emissor}</p>
+      <ul class="mt-6 divide-y divide-line">
+        {certificacoes.itens.map((c) => <li class="py-2.5 first:pt-0 last:pb-0">{c}</li>)}
+      </ul>
+    </div>
   </div>
 </section>
 
 <style>
-  .xp { transition: background-color 0.25s ease; }
-  @media (hover: hover) {
-    .xp:hover { background: linear-gradient(90deg, var(--accent-soft), transparent 70%); }
-  }
+  .linha { position: relative; padding-left: 1.5rem; }
+  .linha::before, .linha::after { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--line); }
+  .linha::after { background: linear-gradient(var(--accent), var(--spark)); transform-origin: top; transform: scaleY(var(--p, 1)); }
+  :global(.js) .xp .marco { background: var(--faint); box-shadow: none; transition: background-color 0.3s, box-shadow 0.3s; }
+  :global(.js) .xp:global(.on) .marco { background: var(--accent); box-shadow: 0 0 0 4px color-mix(in oklch, var(--accent) 18%, transparent); }
+  .marco { display: inline-block; width: 0.5rem; height: 0.5rem; margin-right: 0.75rem; border-radius: 999px; background: var(--accent); vertical-align: 0.1em; box-shadow: 0 0 0 4px color-mix(in oklch, var(--accent) 18%, transparent); }
+  .xp h3 { transition: color 0.3s; }
+  .xp:hover h3 { color: var(--accent); }
 </style>

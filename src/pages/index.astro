@@ -3,10 +3,12 @@ import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
 import Sobre from '../components/Sobre.astro';
-import Ferramentas from '../components/Ferramentas.astro';
-import Fluxo from '../components/Fluxo.astro';
-import Painel from '../components/Painel.astro';
+import Ciclo from '../components/Ciclo.astro';
 import Experiencia from '../components/Experiencia.astro';
+import Fluxo from '../components/Fluxo.astro';
+import Principio from '../components/Principio.astro';
+import Darwin from '../components/Darwin.astro';
+import Revela from '../components/Revela.astro';
 import Projetos from '../components/Projetos.astro';
 import Contato from '../components/Contato.astro';
 ---
@@ -17,12 +19,16 @@ import Contato from '../components/Contato.astro';
   <Header />
   <main id="conteudo">
     <Hero />
-    <Ferramentas />
     <Sobre />
-    <Fluxo />
-    <Painel />
+    <Ciclo />
     <Experiencia />
-    <Projetos />
+    <Fluxo />
+    <Principio />
+    <div id="projetos">
+      <Darwin />
+      <Revela />
+      <Projetos />
+    </div>
     <Contato />
   </main>
 </Base>

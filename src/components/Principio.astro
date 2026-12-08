@@ -1,0 +1,23 @@
+---
+import { principio } from '../data/perfil';
+const palavras = principio.texto.split(' ');
+---
+<section class="principio relative overflow-hidden border-y border-line bg-surface" aria-label={principio.rotulo}>
+  <div class="wrap py-24 md:py-40">
+    <p class="label" data-reveal>{principio.rotulo}</p>
+    <blockquote class="acende mt-8 max-w-[24ch] text-[clamp(2rem,5.2vw,4.4rem)] leading-[1.05] tracking-[-0.04em]" data-acende>
+      {palavras.map((w, i) => <><span class:list={[{ serif: i >= palavras.length - 6 }]}>{i === 0 ? '“' : ''}{w}{i === palavras.length - 1 ? '”' : ''}</span>{' '}</>)}
+    </blockquote>
+  </div>
+  <span class="fio" aria-hidden="true"></span>
+</section>
+
+<style>
+  :global(.js) .acende span { color: color-mix(in oklch, var(--ink) 22%, transparent); transition: color 0.35s ease; }
+  :global(.js) .acende span.on { color: var(--ink); }
+  .acende .serif { color: var(--accent) !important; }
+  :global(.js) .acende .serif:not(.on) { color: color-mix(in oklch, var(--accent) 25%, transparent) !important; }
+  /* fio de energia que corre na borda de baixo */
+  .fio { position: absolute; left: 0; bottom: -1px; height: 1px; width: 22%; background: linear-gradient(90deg, transparent, var(--spark), transparent); animation: corre 6s linear infinite; }
+  @keyframes corre { from { translate: -100% 0; } to { translate: 560% 0; } }
+</style>

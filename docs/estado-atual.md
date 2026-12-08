@@ -1,16 +1,16 @@
 # Estado atual — Adrian Doria — Portfólio
 
-Atualizado em 2026-12-04. Resumo curto: reescrever o trecho que mudou. Detalhes e decisões antigas: `docs/historico.md`.
+Atualizado em 2026-12-08. Resumo curto: reescrever o trecho que mudou. Detalhes e decisões antigas: `docs/historico.md`.
 
 ## Onde estamos
-**Versão 2 (branch `v2`, prévia https://adrian-doria-portfolio-git-v2-adrian-6db7.vercel.app) REPROVADA como "versão melhorada"** (2026-12-04): o Adrian só aproveitou a divisão dos 3 textos (Sobre → faixa Princípio depois dos conhecimentos → abertura dos Projetos). Não gostou de tirar a faixa de ferramentas do hero (dá destaque imediato às ferramentas; repetir não é problema ali). Mover "Disponível" para a linha do local: aceito. O resto ficou "tudo igual": ele queria um redesenho de verdade.
+**v4 publicada em 2026-12-08** (merge `v3` → `main`, com ok do Adrian): https://adrian-doria-portfolio.vercel.app. Cada push na `main` publica; próximos ajustes ficam no branch `v3` e só vão ao ar quando ele pedir.
 
-Site publicado (versão 1, `main`) em https://adrian-doria-portfolio.vercel.app (cada push na `main` publica). Última rodada (11-10): painel em formato de dashboard, "Estudando atualmente" e ícones nos conhecimentos. GitHub é vitrine: README de perfil com banner e repositórios públicos `AdrianDoriaTI`, `revela`, `agenda-web-pro`, `agenda-web-pro-site`, `adrian-doria-portfolio`.
+Em teste local: foto nova no hero, para não repetir a do outro site pessoal.
 
 ## Consolidado
-- Seções (v1, no ar): header, hero, ferramentas, Sobre, fluxo n8n, painel, experiência, projetos, contato. Na v2: header, hero, Sobre, conhecimentos, Princípio, painel (menu "Experiência e formação"), projetos, contato (ver `docs/arquitetura.md`).
-- Regras "sem cara de IA" valem (sem gradiente roxo, emoji, selo acima do título, conteúdo repetido): ver "Evitado" no `DESIGN.md`.
-- Movimento: `src/scripts/motion.ts` (`data-reveal`, `data-count`, `data-parallax`, `data-tilt`). Textos: `src/data/perfil.ts`.
+- Seções e movimento: `DESIGN.md`. Textos e projetos: `src/data/perfil.ts`.
+- `three` entrou como dependência (2026-12-07) para a esfera do Darwin (`src/scripts/orbe.ts`) e o visualizador 3D (`modelo.ts`). `vercel.json`: `connect-src` inclui `blob:` (texturas do modelo).
+- Regras "sem cara de IA" valem: ver "Evitado" no `DESIGN.md`.
 - `github/perfil/`: README do perfil + `gerar-banner.py`. Mudou texto ou print → atualizar lá e enviar ao repo `AdrianDoriaTI`.
 
 ## Regras de texto vigentes
@@ -20,21 +20,14 @@ Site publicado (versão 1, `main`) em https://adrian-doria-portfolio.vercel.app 
 - Empresa no singular ("numa multinacional"); não inventar dados (períodos, idiomas, transações SAP só se ele confirmar).
 - Não publicar a cada detalhe; só ao fechar uma parte maior.
 
-## Pendente (decisões do Adrian)
-1. Seção "Administrativo e financeiro" (dashboards/Excel, dados fictícios) e reordenar a página. Precisa saber se há material real.
-2. Resumo profissional: períodos, idiomas, "fechamento contábil" (só com confirmação).
-3. Botão "Baixar currículo" (precisa do PDF) e og:image.
-4. Faixa de ferramentas: **fica no hero** (decisão do Adrian, 2026-12-04).
-5. Enviar ao repo do perfil: `github/perfil/README.md` (alt do banner) e discurso novo do Sobre.
-
-## Próximo passo
-0. **Refazer o portfólio de verdade** (nova sessão, a partir do branch `v2`), nível igual ou superior a https://pedrolcs.com (ver `docs/referencias-visuais.md`):
-   - Base: dados reais de `src/data/perfil.ts`, a divisão dos 3 textos e o estilo atual como ponto de partida, sem ficar preso a ele.
-   - Usar criatividade, as referências (pedrolcs, getdesign.md, MotionSites, 21st.dev) e as regras "sem cara de IA"; novo layout, tipografia, ritmo e movimento, com cara profissional.
-   - **Manter a faixa de ferramentas no hero.** O plano do hero interativo (`docs/plano-animacao.md`) pode entrar.
-   - Não perguntar nada antes; mostrar na prévia do branch e só publicar (merge na `main`) com aprovação.
-1. Projeto que prove o lado ADM/Financeiro (dashboard Capex/Opex aberto ou fluxo n8n exportável).
-2. Revela: GIF/vídeo curto na vitrine. READMEs dos repos vitrine no padrão.
+## Pendente
+1. Ajustes finos do Adrian. Sem resposta ainda: se "o ciclo que acompanhei de ponta a ponta" é fiel; se o print de consumo do Darwin pode mostrar "Buscador de Vagas".
+2. Botão "Baixar currículo" (precisa do PDF dele).
+3. Resumo profissional: idiomas e "fechamento contábil" só com confirmação.
+4. **Modelo 3D do Revela:** o Adrian vai escolher um melhor (o atual saiu de `E:/Projetos/Geracoes IA/3d/terno/terno-pixal3d.glb`; a cabeça não ficou correta). Print da tela inicial: capturado em modo demonstração com dados vazios.
+5. Projeto que prove o lado financeiro (dashboard Capex/Opex com dados fictícios).
+6. Enviar ao repo do perfil o discurso novo (Darwin, Revela 3D).
+7. Ideia em espera: cubo mágico (detalhes no `docs/historico.md` / git).
 
 ## Pendências do usuário (só ele faz)
 - Fixar repos no perfil; bio + Website do GitHub (ou rodar `gh auth refresh -h github.com -s user`); 2FA.

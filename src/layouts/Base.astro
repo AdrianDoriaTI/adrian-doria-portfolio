@@ -15,23 +15,17 @@ const { title, description } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0b0f15" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#0b0e14" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:locale" content="pt_BR" />
-    <!-- Aplica o tema antes da pintura: preferência salva > sistema -->
-    <script is:inline>
-      (() => {
-        let saved = null;
-        try { saved = localStorage.getItem('theme'); } catch {}
-        const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-        document.documentElement.classList.add('js');
-      })();
-    </script>
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adrian-doria-portfolio.vercel.app/" />
+    <meta property="og:image" content="https://adrian-doria-portfolio.vercel.app/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>
     <a
