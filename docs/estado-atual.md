@@ -5,7 +5,7 @@ Atualizado em 2026-12-08. Resumo curto: reescrever o trecho que mudou. Detalhes 
 ## Onde estamos
 **v4 publicada em 2026-12-08** (merge `v3` → `main`, com ok do Adrian): https://adrian-doria-portfolio.vercel.app. Cada push na `main` publica; próximos ajustes ficam no branch `v3` e só vão ao ar quando ele pedir.
 
-**Em avaliação (só local, sem commit):** foto nova no hero em `src/assets/adrian-hero.png`, gerada pelo Adrian em IA a partir de uma selfie, usada como veio. Não mexer na cor; no máximo luz. Publicar só com o ok dele, depois de conferir no celular.
+**Em avaliação (só local, sem commit):** (1) foto nova no hero (`src/assets/adrian-hero.png`), gerada pelo Adrian em IA, usada como veio; não mexer na cor, no máximo luz. (2) Painel de exemplo do hero refeito (`Hero.astro`): "Orçamento de TI 2026", Jan–Jun em R$ mil, orçado 600 x realizado 582 (−3%), março +12, Opex 402 · Capex 180; orientação da sessão Buscador de Vagas. Publicar só com o ok dele, depois de conferir no celular.
 
 ## Consolidado
 - Seções e movimento: `DESIGN.md`. Textos e projetos: `src/data/perfil.ts`.
