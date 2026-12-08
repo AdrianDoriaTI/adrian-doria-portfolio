@@ -5,7 +5,7 @@ Atualizado em 2026-12-08. Resumo curto: reescrever o trecho que mudou. Detalhes 
 ## Onde estamos
 **v4 publicada em 2026-12-08** (merge `v3` → `main`, com ok do Adrian): https://adrian-doria-portfolio.vercel.app. Cada push na `main` publica; próximos ajustes ficam no branch `v3` e só vão ao ar quando ele pedir.
 
-Em teste local: foto nova no hero, para não repetir a do outro site pessoal.
+**Em avaliação (só local, sem commit):** foto nova no hero em `src/assets/adrian-hero.png`, gerada pelo Adrian em IA a partir de uma selfie, usada como veio. Não mexer na cor; no máximo luz. Publicar só com o ok dele, depois de conferir no celular.
 
 ## Consolidado
 - Seções e movimento: `DESIGN.md`. Textos e projetos: `src/data/perfil.ts`.
