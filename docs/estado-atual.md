@@ -23,6 +23,11 @@ Depois de instalar dependência, reiniciar o `astro dev` (senão o 3D falha com 
 - Texto curto e amplo, sem detalhe interno de empresa; demos descritas como demonstrações do portfólio de vendas, nunca como site em uso.
 - Não publicar a cada detalhe; só ao fechar uma parte maior.
 
+## Próximo: interação no PC e no celular (pedido em 2026-12-08, não iniciado)
+- **Celular:** rolagem move foto, nome, textos e dashboard (hoje `data-parallax` só ≥768px e o hero só reage a mouse); olho do Darwin e foto acompanham o dedo (`touchmove`, que segue durante a rolagem); 3D menor que a tela, com botão mínimo para entrar no giro e voltar à rolagem. Depois publicar.
+- **Ponteiro (adiado, sem opção aprovada):** testadas A (selo por seção), B (alterna sozinho) e C (ferramentas). B foi a mais interessante, mas ainda não é o que ele quer; trazer ideias novas antes de aplicar.
+- Ideias oferecidas, sem resposta: trilha lateral com símbolo que desce na rolagem; pulso no toque/clique.
+
 ## Pendente
 1. Ajustes finos do Adrian. Sem resposta ainda: se o print de consumo do Darwin pode mostrar "Buscador de Vagas".
 2. Botão "Baixar currículo" (precisa do PDF dele).
