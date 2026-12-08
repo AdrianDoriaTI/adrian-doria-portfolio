@@ -32,7 +32,7 @@ export const principio = {
 };
 
 export const processos = {
-  abertura: 'A melhoria de processos sempre me atraiu, assim como a automação e a IA.',
+  abertura: 'Sempre pensei nas possibilidades de melhoria de processos, e assim veio o interesse por automação e IA.',
   blocos: [
     { titulo: 'Como construo', texto: 'Defino o que precisa ser feito, escolho as ferramentas e construo com o Claude Code, da criação à manutenção.' },
     { titulo: 'Formação', texto: 'Análise e Desenvolvimento de Sistemas, somada à vivência em finanças e TI.' },
@@ -170,8 +170,8 @@ export const darwin = {
 
 export const revela = {
   frase: 'Estúdio de criação com IA que roda no meu próprio computador, em português.',
-  problema: 'Depois de esbarrar várias vezes no limite diário dos principais chats de imagem, quis ter o meu próprio gerador.',
-  solucao: 'Um programa no meu computador, com chat e fluxos prontos, que cria imagens e modelos 3D localmente.',
+  problema: 'Depois de algumas frustrações com o limite diário dos principais chats, como ChatGPT e Gemini, pensei em criar o meu próprio gerador de imagens.',
+  solucao: 'Um programa no computador, com chat e fluxos prontos, que cria imagens e até modelos 3D. Uso ilimitado, sem enviar nada para servidores.',
   recursos: [
     { titulo: 'Imagens conversando', estado: 'Funcionando', texto: 'Escreva ou fale o que quer, com foto de referência se precisar.' },
     { titulo: 'Fluxos prontos', estado: 'Funcionando', texto: 'Editar imagem, trocar roupa, mudar o ângulo, manter a mesma pessoa em outra cena e criar folhas de sprites.' },
@@ -179,7 +179,7 @@ export const revela = {
   ],
   tresD: {
     titulo: 'Agora também em 3D',
-    texto: 'No estilo de Meshy AI e Tripo 3D: uma imagem vira um modelo 3D, com download em .glb.',
+    texto: 'No estilo de Meshy AI e Tripo: uma imagem vira um modelo 3D, com download em .glb.',
   },
   tags: ['Claude Code', 'ComfyUI', 'IA local'],
   link: 'https://github.com/AdrianDoriaTI/revela',
@@ -207,18 +207,18 @@ export const projetos = [
     links: [{ rotulo: 'Visitar', url: 'https://adrian-doria-site.adriandoria.workers.dev' }],
   },
   {
-    nome: 'Ponto Certo',
+    nome: 'Ponto Certo – Site',
     imagem: 'hamburgueria',
     status: 'Demonstração',
-    texto: 'Uma das demonstrações do meu portfólio de vendas: cardápio digital, montagem do pedido e envio pronto para o WhatsApp. Marca fictícia.',
+    texto: 'Site de hamburgueria, um dos sites de demonstração do meu portfólio de vendas: cardápio digital, montagem do pedido e envio pronto para o WhatsApp. Marca fictícia.',
     tags: ['Cardápio', 'Pedido', 'Cloudflare'],
     links: [{ rotulo: 'Abrir demonstração', url: 'https://ponto-certo-demo.adriandoria.workers.dev' }],
   },
   {
-    nome: 'Imobiliária Horizonte',
+    nome: 'Imobiliária Horizonte – Site',
     imagem: 'imobiliaria',
     status: 'Demonstração',
-    texto: 'Uma das demonstrações do meu portfólio de vendas: imóveis para explorar em 3D e simulação de financiamento. Marca fictícia.',
+    texto: 'Site de imobiliária, um dos sites de demonstração do meu portfólio de vendas: imóveis para explorar em 3D e simulação de financiamento. Marca fictícia.',
     tags: ['3D', 'Simulador', 'Cloudflare'],
     links: [{ rotulo: 'Abrir demonstração', url: 'https://imobiliaria-horizonte-demo.adriandoria.workers.dev' }],
   },
