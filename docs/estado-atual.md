@@ -7,6 +7,8 @@ Atualizado em 2026-12-08. Resumo curto: reescrever o trecho que mudou. Detalhes 
 
 Último ajuste no ar, aprovado por ele: foto nova no hero (gerada em IA; não mexer na cor, no máximo luz), painel "Orçamento de TI 2026" e cabelo sem transparência (o esmaecimento lateral do `.retrato` começa só abaixo da cabeça; frestas entre os cachos preenchidas). Conferido só em tela de computador.
 
+**Em revisão (branch `v3`, não publicado):** hero sem o card de nota fiscal e "DORIA" em Archivo; textos revistos (sobre, ciclo, abertura dos projetos, Darwin com "situação/ideia" e Jarvis, Revela, cards); imagem nova do Agenda Web Pro. "Vamos conversar?" mantido.
+
 ## Consolidado
 - Seções e movimento: `DESIGN.md`. Textos e projetos: `src/data/perfil.ts`.
 - `three` entrou como dependência (2026-12-07) para a esfera do Darwin (`src/scripts/orbe.ts`) e o visualizador 3D (`modelo.ts`). `vercel.json`: `connect-src` inclui `blob:` (texturas do modelo).
@@ -18,10 +20,11 @@ Atualizado em 2026-12-08. Resumo curto: reescrever o trecho que mudou. Detalhes 
 - Ele não programa sozinho: "desenho a solução e uso IA para construir". Nada de linguagens/"código" nos cards; "criado com Claude Code".
 - Não dizer "tempo integral"/"me dedico integralmente". Selo "Disponível para novas oportunidades".
 - Empresa no singular ("numa multinacional"); não inventar dados (períodos, idiomas, transações SAP só se ele confirmar).
+- Texto curto e amplo, sem detalhe interno de empresa; demos descritas como demonstrações do portfólio de vendas, nunca como site em uso.
 - Não publicar a cada detalhe; só ao fechar uma parte maior.
 
 ## Pendente
-1. Ajustes finos do Adrian. Sem resposta ainda: se "o ciclo que acompanhei de ponta a ponta" é fiel; se o print de consumo do Darwin pode mostrar "Buscador de Vagas".
+1. Ajustes finos do Adrian. Sem resposta ainda: se o print de consumo do Darwin pode mostrar "Buscador de Vagas".
 2. Botão "Baixar currículo" (precisa do PDF dele).
 3. Resumo profissional: idiomas e "fechamento contábil" só com confirmação.
 4. **Modelo 3D do Revela:** o Adrian vai escolher um melhor (o atual saiu de `E:/Projetos/Geracoes IA/3d/terno/terno-pixal3d.glb`; a cabeça não ficou correta). Print da tela inicial: capturado em modo demonstração com dados vazios.

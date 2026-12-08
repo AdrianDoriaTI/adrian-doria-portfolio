@@ -18,7 +18,7 @@ export const perfil = {
 // sobre (abertura), principio (faixa de destaque depois dos conhecimentos) e processos (abre os projetos).
 export const sobre = {
   titulo: 'Entre as finanças e a TI de uma grande empresa',
-  texto: 'Numa multinacional, atuei primeiro em finanças e depois na TI: controle de orçamento, pagamentos mensais e esporádicos de fornecedores ligados aos projetos, contratação de serviços, compra de equipamentos, notas fiscais e relatórios.',
+  texto: 'Experiência em finanças e TI numa multinacional, com atuação em controle orçamentário, pagamentos, contratações, compras e relatórios gerenciais.',
   numeros: [
     { valor: 4, sufixo: '+', rotulo: 'anos em administrativo e financeiro' },
     { valor: 3, sufixo: '', rotulo: 'cargos na mesma multinacional' },
@@ -32,11 +32,13 @@ export const principio = {
 };
 
 export const processos = {
-  abertura: 'Melhorar processos sempre me atraiu, e foi nessa busca que cheguei à automação e IA.',
-  paragrafos: [
-    'Hoje me desenvolvo na área com vibe coding: entendo o que precisa ser feito, escolho o caminho e as ferramentas e construo com o Claude Code, acompanhando cada etapa, da criação à manutenção.',
-    'Tenho formação em Análise e Desenvolvimento de Sistemas e projetos próprios, como fluxos em n8n para Agentes de IA no WhatsApp, sistema web de agendamento, sites, um gerador de imagens e modelos 3D com IA local e o Darwin, meu assistente de voz. Valorizo o que construí até aqui e tenho grandes expectativas para o que vem.',
+  abertura: 'A melhoria de processos sempre me atraiu, assim como a automação e a IA.',
+  blocos: [
+    { titulo: 'Como construo', texto: 'Defino o que precisa ser feito, escolho as ferramentas e construo com o Claude Code, da criação à manutenção.' },
+    { titulo: 'Formação', texto: 'Análise e Desenvolvimento de Sistemas, somada à vivência em finanças e TI.' },
+    { titulo: 'Já em prática', texto: 'Agentes de IA no WhatsApp, sistema de agendamento, sites, imagens e 3D com IA e um assistente de voz.' },
   ],
+  gancho: 'Começando pelo que conversa comigo',
 };
 
 export const fluxoIntro =
@@ -140,7 +142,7 @@ export const certificacoes = {
   itens: ['Dashboard com Power BI', 'Dashboards Financeiros', 'Análise Financeira Eficiente', 'SQLite Online: instruções SQL'],
 };
 
-// Ciclo que acompanhei no financeiro: a vitrine do lado administrativo (só atividades reais, sem números inventados).
+// Ciclo central do dia a dia no financeiro: a vitrine do lado administrativo (só atividades reais, sem números inventados).
 export const ciclo = [
   { titulo: 'Requisição', onde: 'SAP', texto: 'A necessidade vira requisição de compra, ligada ao projeto e ao centro de custo certos.' },
   { titulo: 'Pedido de compra', onde: 'SAP', texto: 'Pedido emitido e acompanhado: contratações de serviço e compras de equipamentos.' },
@@ -153,22 +155,23 @@ export const ciclo = [
 // Darwin, o projeto principal. Cada passo muda o estado da esfera.
 export const darwin = {
   frase: 'Meu assistente pessoal de voz. Eu falo, ele leva o pedido ao projeto certo, acompanha e traz a resposta.',
-  problema: 'Eu tinha vários projetos, cada um numa janela, e precisava abrir um por um para pedir qualquer coisa.',
-  solucao: 'Uma conversa só, no computador ou no celular, que coordena todos eles e só faz o que é arriscado com a minha aprovação.',
+  situacao: 'Vários projetos, cada um numa janela, e eu abrindo um por um para pedir qualquer coisa.',
+  ideia: 'Ter o meu próprio Jarvis: uma conversa só, no computador ou no celular, que coordena todos e pede a minha aprovação no que é arriscado.',
   passos: [
     { estado: 'listening', rotulo: 'Escutando', titulo: 'Eu falo ou escrevo', texto: 'Voz em tempo real ou chat, no computador ou pelo Telegram. A esfera reage enquanto escuta.' },
     { estado: 'thinking', rotulo: 'Pensando', titulo: 'Ele entende o pedido', texto: 'Identifica de qual projeto se trata: automações, sites, imagens, vídeos ou arquivos.' },
     { estado: 'executing', rotulo: 'Executando', titulo: 'Delega e acompanha', texto: 'O pedido vai para o Claude Code de cada projeto, com arquivos, ferramentas e regras próprias. Cada passo aparece na tela.' },
     { estado: 'speaking', rotulo: 'Falando', titulo: 'Responde, e eu aprovo', texto: 'Traz o resultado de volta. Publicar, enviar ou apagar só acontece com o meu sim.' },
   ],
-  curiosidade: 'Foi o próprio Darwin que publicou, com a minha aprovação, o post em que o apresentei no LinkedIn.',
+  // trechos entre *asteriscos* saem em laranja
+  curiosidade: 'O post que apresentou o *Darwin* no LinkedIn foi publicado *por ele mesmo*, com a minha aprovação.',
   tags: ['Claude Code', 'Voz em tempo real', 'Sistema multiagente', 'n8n', 'Telegram'],
 } as const;
 
 export const revela = {
   frase: 'Estúdio de criação com IA que roda no meu próprio computador, em português.',
-  problema: 'Gerar imagens e modelos 3D costuma exigir assinatura, créditos e envio dos arquivos para a nuvem.',
-  solucao: 'Um programa instalado, com chat e fluxos prontos, que escolhe o modelo certo e gera tudo localmente numa placa de 8 GB.',
+  problema: 'Depois de esbarrar várias vezes no limite diário dos principais chats de imagem, quis ter o meu próprio gerador.',
+  solucao: 'Um programa no meu computador, com chat e fluxos prontos, que cria imagens e modelos 3D localmente.',
   recursos: [
     { titulo: 'Imagens conversando', estado: 'Funcionando', texto: 'Escreva ou fale o que quer, com foto de referência se precisar.' },
     { titulo: 'Fluxos prontos', estado: 'Funcionando', texto: 'Editar imagem, trocar roupa, mudar o ângulo, manter a mesma pessoa em outra cena e criar folhas de sprites.' },
@@ -176,7 +179,7 @@ export const revela = {
   ],
   tresD: {
     titulo: 'Agora também em 3D',
-    texto: 'A novidade mais recente, ainda em evolução: no estilo de Meshy e Tripo, uma imagem vira um modelo girável, com download em .glb.',
+    texto: 'No estilo de Meshy AI e Tripo 3D: uma imagem vira um modelo 3D, com download em .glb.',
   },
   tags: ['Claude Code', 'ComfyUI', 'IA local'],
   link: 'https://github.com/AdrianDoriaTI/revela',
@@ -187,9 +190,8 @@ export const projetos = [
   {
     nome: 'Agenda Web Pro',
     imagem: 'agenda',
-    status: 'No ar',
-    problema: 'Agenda no caderno e no WhatsApp, sem visão do dia nem do financeiro.',
-    solucao: 'Sistema em que o cliente marca sozinho e o barbeiro vê agenda, equipe, comissão e caixa.',
+    status: 'À venda',
+    texto: 'Sistema web de agendamento para barbearias. O cliente solicita e acompanha seus serviços; o barbeiro vê a agenda, marca horários e administra tudo com facilidade.',
     tags: ['n8n', 'PostgreSQL', 'Regras de negócio'],
     links: [
       { rotulo: 'Ver o site', url: 'https://www.agendawebpro.com.br/site/barbearias/' },
@@ -200,8 +202,7 @@ export const projetos = [
     nome: 'Sistemas, sites e agentes',
     imagem: 'vendas',
     status: 'Em melhoria',
-    problema: 'Pequenos negócios precisam de presença e automação, e não sabem por onde começar.',
-    solucao: 'Meu portfólio de vendas, com os serviços e trabalhos. Ainda não é a versão final.',
+    texto: 'Meu portfólio de vendas, com os serviços que ofereço e os trabalhos que os demonstram.',
     tags: ['Vendas', 'Astro', 'WebGL'],
     links: [{ rotulo: 'Visitar', url: 'https://adrian-doria-site.adriandoria.workers.dev' }],
   },
@@ -209,8 +210,7 @@ export const projetos = [
     nome: 'Ponto Certo',
     imagem: 'hamburgueria',
     status: 'Demonstração',
-    problema: 'Hamburgueria que recebe pedido solto por mensagem.',
-    solucao: 'Site com cardápio e pedido que chega pronto no WhatsApp. Marca fictícia, para demonstração.',
+    texto: 'Uma das demonstrações do meu portfólio de vendas: cardápio digital, montagem do pedido e envio pronto para o WhatsApp. Marca fictícia.',
     tags: ['Cardápio', 'Pedido', 'Cloudflare'],
     links: [{ rotulo: 'Abrir demonstração', url: 'https://ponto-certo-demo.adriandoria.workers.dev' }],
   },
@@ -218,8 +218,7 @@ export const projetos = [
     nome: 'Imobiliária Horizonte',
     imagem: 'imobiliaria',
     status: 'Demonstração',
-    problema: 'Anúncio com poucas fotos não deixa o cliente imaginar o imóvel.',
-    solucao: 'Site com imóveis em 3D e simulação de financiamento. Imobiliária fictícia, para demonstração.',
+    texto: 'Uma das demonstrações do meu portfólio de vendas: imóveis para explorar em 3D e simulação de financiamento. Marca fictícia.',
     tags: ['3D', 'Simulador', 'Cloudflare'],
     links: [{ rotulo: 'Abrir demonstração', url: 'https://imobiliaria-horizonte-demo.adriandoria.workers.dev' }],
   },

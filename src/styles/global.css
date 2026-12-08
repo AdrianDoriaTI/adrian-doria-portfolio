@@ -3,7 +3,7 @@
 @import "@fontsource-variable/geist-mono";
 @import "@fontsource/instrument-serif/latin-400-italic.css";
 @import "@fontsource/instrument-serif/latin-ext-400-italic.css";
-@import "@fontsource/playfair-display/latin-900-italic.css";
+@import "@fontsource-variable/archivo/wdth.css";
 
 /* v3 — Editorial escuro. Um tema só: quase preto azulado, texto claro, azul como acento e um fio laranja (energia) usado com parcimônia. */
 :root {
@@ -83,6 +83,8 @@
     color: var(--muted);
   }
   .label b { color: var(--accent); font-weight: 500; }
+  /* rótulo que abre seção (com índice): maior para funcionar como título */
+  p.label:has(> b) { font-size: 1.1rem; color: var(--ink); }
 
   /* Botões */
   .btn {

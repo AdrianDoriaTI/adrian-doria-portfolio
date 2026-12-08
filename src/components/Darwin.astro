@@ -8,15 +8,19 @@ import metricas from '../assets/darwin/metricas.png';
 ---
 <section class="border-t border-line">
   <div class="wrap py-24 md:py-36">
-    <div class="grid gap-10 lg:grid-cols-12 lg:gap-8">
-      <p class="label lg:col-span-3" data-reveal><b>05</b> — Projetos</p>
-      <div class="lg:col-span-9">
-        <h2 class="max-w-[20ch] text-[clamp(2rem,4.6vw,3.6rem)] leading-[1.08]" data-reveal>{processos.abertura}</h2>
-        <div class="mt-10 grid gap-6 text-muted md:grid-cols-2 md:gap-10" data-reveal style="--d:1">
-          {processos.paragrafos.map((t) => <p>{t}</p>)}
+    <p class="label" data-reveal><b>05</b> — Projetos</p>
+    <h2 class="mt-8 max-w-[22ch] text-[clamp(2.4rem,5.4vw,4.5rem)] leading-[1.05]" data-reveal>{processos.abertura}</h2>
+    <dl class="mt-14 grid gap-8 md:grid-cols-3 md:gap-10">
+      {processos.blocos.map((b, i) => (
+        <div class="border-t-2 border-accent pt-5" data-reveal style={`--d:${i}`}>
+          <dt class="text-[1.45rem] font-medium tracking-tight">{b.titulo}</dt>
+          <dd class="mt-3 text-[1.15rem] text-muted">{b.texto}</dd>
         </div>
-      </div>
-    </div>
+      ))}
+    </dl>
+    <a href="#darwin" class="gancho mt-16 inline-flex items-center gap-3 text-[clamp(1.5rem,2.8vw,2.2rem)] tracking-tight" data-reveal>
+      <em class="text-accent">{processos.gancho}</em> <span aria-hidden="true">↓</span>
+    </a>
   </div>
 </section>
 
@@ -28,14 +32,14 @@ import metricas from '../assets/darwin/metricas.png';
       <h2 id="darwin-titulo" class="text-[clamp(3.75rem,13vw,11rem)] leading-[0.85] tracking-[-0.06em]">Darwin</h2>
     </div>
     <p class="mt-8 max-w-[30ch] text-[clamp(1.4rem,2.8vw,2.2rem)] leading-[1.2] tracking-tight" data-reveal style="--d:1">{darwin.frase}</p>
-    <dl class="mt-12 grid max-w-[60rem] gap-8 md:grid-cols-2" data-reveal style="--d:2">
-      <div class="border-t border-line pt-5">
-        <dt class="label">O problema</dt>
-        <dd class="mt-3 text-muted">{darwin.problema}</dd>
+    <dl class="mt-12 grid max-w-[68rem] gap-8 md:grid-cols-2">
+      <div class="border-t border-line pt-5" data-reveal>
+        <dt class="titulo-bloco">A situação</dt>
+        <dd class="mt-3 text-[1.25rem] text-muted">{darwin.situacao}</dd>
       </div>
-      <div class="border-t border-line pt-5">
-        <dt class="label">A solução</dt>
-        <dd class="mt-3">{darwin.solucao}</dd>
+      <div class="border-t border-accent pt-5" data-reveal style="--d:1">
+        <dt class="titulo-bloco">A ideia</dt>
+        <dd class="mt-3 text-[1.25rem]">{darwin.ideia}</dd>
       </div>
     </dl>
   </div>
@@ -50,9 +54,9 @@ import metricas from '../assets/darwin/metricas.png';
     <ol>
       {darwin.passos.map((p, i) => (
         <li class="passo" data-passo={p.estado} data-rotulo={p.rotulo}>
-          <p class="font-mono text-xs text-faint">0{i + 1} / 0{darwin.passos.length}</p>
-          <h3 class="mt-4 text-[clamp(2rem,3.6vw,3.2rem)]">{p.titulo}</h3>
-          <p class="mt-5 max-w-[36ch] text-[1.1rem] text-muted">{p.texto}</p>
+          <p class="font-mono text-sm text-faint">0{i + 1} / 0{darwin.passos.length}</p>
+          <h3 class="mt-4 text-[clamp(2.2rem,4vw,3.6rem)]">{p.titulo}</h3>
+          <p class="mt-5 max-w-[34ch] text-[clamp(1.2rem,1.6vw,1.4rem)] text-muted">{p.texto}</p>
         </li>
       ))}
     </ol>
@@ -69,7 +73,7 @@ import metricas from '../assets/darwin/metricas.png';
           <Image src={metricas} alt="Tela real do Darwin: uso do computador e consumo de IA por projeto" widths={[480, 720, 917]} sizes="(min-width: 1024px) 32rem, 100vw" />
           <figcaption>Consumo de IA por projeto e uso do computador, ao vivo</figcaption>
         </figure>
-        <p class="curiosidade" data-reveal style="--d:2">{darwin.curiosidade}</p>
+        <p class="curiosidade" data-reveal style="--d:2">{darwin.curiosidade.split('*').map((t, i) => (i % 2 ? <b>{t}</b> : t))}</p>
         <ul class="flex flex-wrap gap-2 font-mono text-[0.78rem] text-muted" aria-label="Tecnologias do Darwin">
           {darwin.tags.map((t) => <li class="rounded-full border border-line px-3 py-1">{t}</li>)}
         </ul>
@@ -103,7 +107,9 @@ import metricas from '../assets/darwin/metricas.png';
   .print { margin: 0; overflow: hidden; border-radius: 1.1rem; border: 1px solid var(--line); background: var(--surface); }
   .print :global(img) { display: block; width: 100%; height: auto; }
   .print figcaption { border-top: 1px solid var(--line); padding: 0.7rem 1rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
-  .curiosidade { font-family: var(--font-serif); font-style: italic; font-size: clamp(1.4rem, 2.2vw, 1.9rem); line-height: 1.25; color: var(--accent); }
+  .curiosidade { font-size: clamp(1.4rem, 2.2vw, 1.8rem); line-height: 1.3; letter-spacing: -0.02em; }
+  .curiosidade b { font-weight: 500; color: var(--accent); }
+  .titulo-bloco { font-size: 1.6rem; font-weight: 500; letter-spacing: -0.025em; color: var(--accent); }
   @media (prefers-reduced-motion: reduce) { :global(.js) .passo { opacity: 1; } }
 </style>
 
