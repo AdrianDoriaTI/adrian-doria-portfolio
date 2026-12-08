@@ -188,10 +188,10 @@ export const revela = {
 // Demais projetos. Todos criados com IA (Claude Code): o Adrian define o objetivo e as regras e valida o resultado.
 export const projetos = [
   {
-    nome: 'Agenda Web Pro',
+    nome: 'Agenda Web Pro – SaaS',
     imagem: 'agenda',
-    status: 'À venda',
-    texto: 'Sistema web de agendamento para barbearias. O cliente solicita e acompanha seus serviços; o barbeiro vê a agenda, marca horários e administra tudo com facilidade.',
+    status: 'Em produção',
+    texto: 'Sistema de agendamento para barbearias, oferecido por assinatura. O cliente solicita e acompanha seus serviços; o barbeiro vê a agenda, marca horários e administra tudo com facilidade.',
     tags: ['n8n', 'PostgreSQL', 'Regras de negócio'],
     links: [
       { rotulo: 'Ver o site', url: 'https://www.agendawebpro.com.br/site/barbearias/' },
@@ -199,15 +199,15 @@ export const projetos = [
     ],
   },
   {
-    nome: 'Sistemas, sites e agentes',
+    nome: 'Portfólio de vendas – Site',
     imagem: 'vendas',
     status: 'Em melhoria',
-    texto: 'Meu portfólio de vendas, com os serviços que ofereço e os trabalhos que os demonstram.',
+    texto: 'Onde apresento os serviços que ofereço e os trabalhos que os demonstram.',
     tags: ['Vendas', 'Astro', 'WebGL'],
     links: [{ rotulo: 'Visitar', url: 'https://adrian-doria-site.adriandoria.workers.dev' }],
   },
   {
-    nome: 'Ponto Certo – Site',
+    nome: 'Hamburgueria – Site',
     imagem: 'hamburgueria',
     status: 'Demonstração',
     texto: 'Site de hamburgueria, um dos sites de demonstração do meu portfólio de vendas: cardápio digital, montagem do pedido e envio pronto para o WhatsApp. Marca fictícia.',
@@ -215,7 +215,7 @@ export const projetos = [
     links: [{ rotulo: 'Abrir demonstração', url: 'https://ponto-certo-demo.adriandoria.workers.dev' }],
   },
   {
-    nome: 'Imobiliária Horizonte – Site',
+    nome: 'Imobiliária – Site',
     imagem: 'imobiliaria',
     status: 'Demonstração',
     texto: 'Site de imobiliária, um dos sites de demonstração do meu portfólio de vendas: imóveis para explorar em 3D e simulação de financiamento. Marca fictícia.',

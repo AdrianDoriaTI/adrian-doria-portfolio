@@ -3,11 +3,11 @@
 Atualizado em 2026-12-08. Resumo curto: reescrever o trecho que mudou. Detalhes e decisões antigas: `docs/historico.md`.
 
 ## Onde estamos
-**v4 publicada** (2026-12-08): https://adrian-doria-portfolio.vercel.app. Cada push na `main` publica; próximos ajustes ficam no branch `v3` e só vão ao ar quando ele pedir.
+**v4 publicada** (última publicação em 2026-12-08, com ok do Adrian): https://adrian-doria-portfolio.vercel.app. Cada push na `main` publica; próximos ajustes ficam no branch `v3` e só vão ao ar quando ele pedir.
 
-Último ajuste no ar, aprovado por ele: foto nova no hero (gerada em IA; não mexer na cor, no máximo luz), painel "Orçamento de TI 2026" e cabelo sem transparência (o esmaecimento lateral do `.retrato` começa só abaixo da cabeça; frestas entre os cachos preenchidas). Conferido só em tela de computador.
+No ar: hero com a foto nova (não mexer na cor, no máximo luz), só o card de orçamento e "DORIA" em Archivo; textos revistos; texto corrido em branco (`--muted` = `--ink`, não voltar ao cinza); cards "Agenda Web Pro – SaaS" (Em produção), "Portfólio de vendas – Site", "Hamburgueria – Site" e "Imobiliária – Site". "Vamos conversar?" mantido.
 
-**Em revisão (branch `v3`, não publicado):** hero sem o card de nota fiscal e "DORIA" em Archivo; textos revistos (sobre, ciclo, abertura dos projetos, Darwin com "situação/ideia" e Jarvis, Revela, cards); imagem nova do Agenda Web Pro. "Vamos conversar?" mantido.
+Depois de instalar dependência, reiniciar o `astro dev` (senão o 3D falha com 504).
 
 ## Consolidado
 - Seções e movimento: `DESIGN.md`. Textos e projetos: `src/data/perfil.ts`.

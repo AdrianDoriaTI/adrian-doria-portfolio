@@ -18,7 +18,7 @@ const imagens = { agenda, vendas, hamburgueria, imobiliaria } as const;
         <li class="flex min-w-0 flex-col" data-reveal style={`--d:${i % 2}`}>
           <a href={p.links[0].url} target="_blank" rel="noopener" class="moldura block" aria-label={`Abrir ${p.nome}`} data-tilt>
             <span class="visual relative block aspect-[16/10] overflow-hidden rounded-[1.1rem]">
-              <span class="tela block size-full" data-parallax="0.04">
+              <span class="tela block size-full">
                 <Image src={imagens[p.imagem as keyof typeof imagens]} alt={`Tela do projeto ${p.nome}`} widths={[480, 800, 1200]} sizes="(min-width: 768px) 40rem, 100vw" class="size-full object-cover object-top" />
               </span>
               <span class="abrir" aria-hidden="true"><Icon name="arrow" size={20} /></span>
@@ -50,7 +50,6 @@ const imagens = { agenda, vendas, hamburgueria, imobiliaria } as const;
 
 <style>
   .visual { background: var(--surface); outline: 1px solid var(--line); outline-offset: -1px; }
-  .tela { scale: 1.08; translate: 0 var(--py, 0px); transition: translate 0.15s linear; }
   .moldura { perspective: 1400px; border-radius: 1.1rem; }
   .moldura .visual { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.6s var(--ease-out-expo); }
   .moldura :global(img) { transition: filter 0.5s; filter: saturate(0.85) brightness(0.92); }
@@ -60,5 +59,4 @@ const imagens = { agenda, vendas, hamburgueria, imobiliaria } as const;
   .status { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
   .status::before { content: '● '; }
   .andamento { color: var(--spark); }
-  @media (prefers-reduced-motion: reduce) { .tela { scale: 1; } }
 </style>
