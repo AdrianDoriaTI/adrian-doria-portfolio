@@ -2,8 +2,14 @@
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import { revela } from '../data/perfil';
-import entrada from '../assets/projetos/3d-entrada.png';
+import colete from '../assets/projetos/3d-entrada-colete.png';
+import bota from '../assets/projetos/3d-entrada-bota.png';
 import tela from '../assets/projetos/revela.png';
+
+const pecas = [
+  { id: 'colete', nome: 'Colete', entrada: colete, giro: -0.5 },
+  { id: 'bota', nome: 'Bota', entrada: bota, giro: -0.5 },
+];
 ---
 <section id="revela" class="border-t border-line" aria-labelledby="revela-titulo">
   <div class="wrap py-24 md:py-36">
@@ -46,12 +52,19 @@ import tela from '../assets/projetos/revela.png';
         <div data-reveal style="--d:2"><a href={revela.link} target="_blank" rel="noopener" class="btn btn-ghost mt-5"><Icon name="github" size={16} /> Sobre o projeto</a></div>
       </div>
       <figure class="estudio lg:col-span-7" data-reveal>
-        <div class="palco" data-modelo="/modelos/personagem.glb">
+        <div class="palco">
           <span class="carregando">Carregando o modelo 3D…</span>
         </div>
         <div class="entrada">
-          <Image src={entrada} alt="Imagem usada como entrada: personagem de terno visto de frente" widths={[180, 300]} sizes="9rem" />
+          {pecas.map((p, i) => (
+            <Image src={p.entrada} alt={`Imagem usada como entrada: ${p.nome.toLowerCase()}`} widths={[180, 300]} sizes="9rem" data-entrada={p.id} class={i ? 'oculto' : ''} />
+          ))}
           <span>Entrada: 1 imagem</span>
+        </div>
+        <div class="pecas" role="group" aria-label="Escolha o modelo 3D">
+          {pecas.map((p, i) => (
+            <button type="button" aria-pressed={i ? 'false' : 'true'} data-peca={p.id} data-nome={p.nome} data-giro={p.giro}>{p.nome}</button>
+          ))}
         </div>
         <figcaption>Modelo 3D gerado no meu computador, reduzido para a web. Arraste para girar.</figcaption>
       </figure>
@@ -63,10 +76,15 @@ import tela from '../assets/projetos/revela.png';
   .estudio { position: relative; margin: 0; overflow: hidden; border-radius: 1.25rem; border: 1px solid var(--line); background: radial-gradient(60% 60% at 50% 45%, oklch(48% 0.045 250), var(--surface) 80%); }
   .palco { position: relative; height: clamp(26rem, 62vh, 40rem); cursor: grab; }
   .palco:active { cursor: grabbing; }
-  .carregando { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); }
+  .carregando[hidden] { display: none; }
+  .carregando { position: absolute; z-index: 1; pointer-events: none; inset: 0; display: grid; place-items: center; font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); }
   .entrada { position: absolute; left: 1rem; top: 1rem; width: clamp(5.5rem, 12vw, 9rem); overflow: hidden; border-radius: 0.8rem; border: 1px solid var(--line); background: #fff; pointer-events: none; }
   .entrada :global(img) { display: block; width: 100%; height: auto; }
   .entrada span { display: block; background: var(--paper); padding: 0.3rem 0.5rem; font-family: var(--font-mono); font-size: 0.65rem; color: var(--muted); }
+  .entrada :global(img.oculto) { display: none; }
+  .pecas { position: absolute; right: 1rem; top: 1rem; display: flex; flex-direction: column; gap: 0.4rem; }
+  .pecas button { min-height: 2.75rem; min-width: 5.5rem; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); color: var(--muted); font-family: var(--font-mono); font-size: 0.75rem; cursor: pointer; }
+  .pecas button[aria-pressed='true'] { border-color: var(--accent); color: var(--accent); }
   .estudio figcaption { border-top: 1px solid var(--line); padding: 0.8rem 1.1rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
   .estado { font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); }
   .estado::before { content: '● '; }
@@ -79,25 +97,52 @@ import tela from '../assets/projetos/revela.png';
 </style>
 
 <script>
-  const palco = document.querySelector<HTMLElement>('[data-modelo]');
+  const palco = document.querySelector<HTMLElement>('.estudio .palco');
   if (palco) {
-    let modelo: { ativo(sim: boolean): void } | null = null;
-    let carregando = false;
+    const botoes = [...document.querySelectorAll<HTMLButtonElement>('[data-peca]')];
+    const aviso = palco.querySelector<HTMLElement>('.carregando')!;
+    let modelo: Awaited<ReturnType<typeof import('../scripts/modelo').criarModelo>> | null = null;
+    let iniciando: Promise<void> | null = null;
     let visivel = false;
-    new IntersectionObserver(async ([e]) => {
-      visivel = e.isIntersecting;
-      if (visivel && !carregando) {
-        carregando = true;
-        const aviso = palco.querySelector('.carregando')!;
-        try {
-          const { criarModelo } = await import('../scripts/modelo');
-          modelo = await criarModelo(palco, palco.dataset.modelo!);
-          aviso.remove();
-        } catch {
-          aviso.textContent = 'O modelo 3D não abriu neste navegador.';
-          return;
-        }
+    let atual = botoes[0];
+
+    const mostrar = async () => {
+      const botao = atual;
+      aviso.textContent = 'Carregando o modelo 3D…';
+      aviso.hidden = false;
+      try {
+        const { peca, nome, giro } = botao.dataset;
+        await modelo!.mostrar(`/modelos/${peca}.glb`, nome!, Number(giro));
+        if (botao === atual) aviso.hidden = true;
+      } catch {
+        aviso.textContent = 'O modelo 3D não abriu neste navegador.';
       }
+    };
+
+    const iniciar = () => (iniciando ??= (async () => {
+      try {
+        const { criarModelo } = await import('../scripts/modelo');
+        modelo = await criarModelo(palco);
+        modelo.ativo(visivel);
+        await mostrar();
+      } catch {
+        aviso.textContent = 'O modelo 3D não abriu neste navegador.';
+      }
+    })());
+
+    for (const botao of botoes) {
+      botao.addEventListener('click', () => {
+        atual = botao;
+        for (const b of botoes) b.setAttribute('aria-pressed', String(b === botao));
+        for (const img of document.querySelectorAll<HTMLElement>('[data-entrada]')) img.classList.toggle('oculto', img.dataset.entrada !== botao.dataset.peca);
+        if (modelo) mostrar();
+        else iniciar();
+      });
+    }
+
+    new IntersectionObserver(([e]) => {
+      visivel = e.isIntersecting;
+      if (visivel) iniciar();
       modelo?.ativo(visivel);
     }, { rootMargin: '300px 0px' }).observe(palco);
   }

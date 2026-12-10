@@ -32,7 +32,7 @@ Depois de instalar dependência, reiniciar o `astro dev` (senão o 3D falha com 
 1. Ajustes finos do Adrian. Sem resposta ainda: se o print de consumo do Darwin pode mostrar "Buscador de Vagas".
 2. Botão "Baixar currículo" (precisa do PDF dele).
 3. Resumo profissional: idiomas e "fechamento contábil" só com confirmação.
-4. **Modelo 3D do Revela:** o Adrian vai escolher um melhor (o atual saiu de `E:/Projetos/Geracoes IA/3d/terno/terno-pixal3d.glb`; a cabeça não ficou correta). Print da tela inicial: capturado em modo demonstração com dados vazios.
+4. **Modelo 3D do Revela:** no ar desde 2026-12-10 um seletor com colete e bota (`public/modelos`, ~2,6 MB cada, simplificados no Blender a partir de `E:/Projetos/Geracoes IA/3d/{colete,bota}-militar/`). Peça nova só se o Adrian pedir; capacete verde recusado.
 5. Projeto que prove o lado financeiro (dashboard Capex/Opex com dados fictícios).
 6. Enviar ao repo do perfil o discurso novo (Darwin, Revela 3D).
 7. Ideia em espera: cubo mágico (detalhes no `docs/historico.md` / git).
