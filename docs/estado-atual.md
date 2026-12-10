@@ -1,9 +1,9 @@
 # Estado atual — Adrian Doria — Portfólio
 
-Atualizado em 2026-12-08. Resumo curto: reescrever o trecho que mudou. Detalhes e decisões antigas: `docs/historico.md`.
+Atualizado em 2026-12-10. Resumo curto: reescrever o trecho que mudou. Detalhes e decisões antigas: `docs/historico.md`.
 
 ## Onde estamos
-**v4 publicada** (última publicação em 2026-12-08, com ok do Adrian): https://adrian-doria-portfolio.vercel.app. Cada push na `main` publica; próximos ajustes ficam no branch `v3` e só vão ao ar quando ele pedir.
+**v4 publicada** (última publicação em 2026-12-10: seletor 3D com colete e bota): https://adrian-doria-portfolio.vercel.app. Cada push na `main` publica; próximos ajustes ficam no branch `v3` e só vão ao ar quando ele pedir.
 
 No ar: hero com a foto nova (não mexer na cor, no máximo luz), só o card de orçamento e "DORIA" em Archivo; textos revistos; texto corrido em branco (`--muted` = `--ink`, não voltar ao cinza); cards "Agenda Web Pro – SaaS" (Em produção), "Portfólio de vendas – Site", "Hamburgueria – Site" e "Imobiliária – Site". "Vamos conversar?" mantido.
 
