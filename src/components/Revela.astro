@@ -3,12 +3,10 @@ import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import { revela } from '../data/perfil';
 import colete from '../assets/projetos/3d-entrada-colete.png';
-import bota from '../assets/projetos/3d-entrada-bota.png';
 import tela from '../assets/projetos/revela.png';
 
 const pecas = [
   { id: 'colete', nome: 'Colete', entrada: colete, giro: -0.5 },
-  { id: 'bota', nome: 'Bota', entrada: bota, giro: -0.5 },
 ];
 ---
 <section id="revela" class="border-t border-line" aria-labelledby="revela-titulo">
@@ -61,9 +59,9 @@ const pecas = [
           ))}
           <span>Entrada: 1 imagem</span>
         </div>
-        <div class="pecas" role="group" aria-label="Escolha o modelo 3D">
-          {pecas.map((p, i) => (
-            <button type="button" aria-pressed={i ? 'false' : 'true'} data-peca={p.id} data-nome={p.nome} data-giro={p.giro}>{p.nome}</button>
+        <div class="pecas" hidden>
+          {pecas.map((p) => (
+            <button type="button" aria-pressed="true" data-peca={p.id} data-nome={p.nome} data-giro={p.giro}>{p.nome}</button>
           ))}
         </div>
         <figcaption>Modelo 3D gerado no meu computador, reduzido para a web. Arraste para girar.</figcaption>

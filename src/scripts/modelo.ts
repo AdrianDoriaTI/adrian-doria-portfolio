@@ -52,9 +52,10 @@ export async function criarModelo(palco: HTMLElement) {
   controles.enablePan = false;
   controles.enableDamping = true;
   controles.autoRotate = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  controles.autoRotateSpeed = 2.2;
-  controles.minPolarAngle = Math.PI * 0.35;
-  controles.maxPolarAngle = Math.PI * 0.6;
+  controles.autoRotateSpeed = 0.7;
+  controles.rotateSpeed = 0.9;
+  controles.minPolarAngle = 0.08;
+  controles.maxPolarAngle = Math.PI - 0.08;
   // o OrbitControls desliga o toque; devolve a rolagem vertical no celular
   el.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y';
 
